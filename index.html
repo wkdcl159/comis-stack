@@ -859,7 +859,7 @@ function cloudSave(now){if(!fbUser||!fb)return;clearTimeout(cloudT);cloudT=setTi
  f.F.setDoc(f.F.doc(f.db,'tetori',fbUser.uid),{prof:{...prof,best:Math.max(prof.best||0,best)},cfg,at:f.F.serverTimestamp()},{merge:true}).catch(e=>console.error(e));
  if((prof.stdBest||0)>0||prof.misBest)f.F.setDoc(f.F.doc(f.db,'tetori_rank',fbUser.uid),{name:(prof.name||'PLAYER').slice(0,10),lv:prof.lv,std:prof.stdBest||0,mis:prof.misBest||0,at:f.F.serverTimestamp()}).catch(e=>console.error(e))},now?50:1200)}
 if(canG){$('mG').hidden=false;$('gSec').hidden=false;fbInit().catch(e=>console.error(e))}
-$('mG').onclick=()=>{audio.init();sfx.move();openName()};$('gBtn').onclick=gLogin;
+$('mG').onclick=()=>{audio.init();sfx.move();if(!fbUser)gLogin()};$('gBtn').onclick=gLogin;
 let rTab='std';
 const fmtT=ms=>{const t=Math.floor(ms/1000);return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
 async function loadRank(){const L=$('rList');L.innerHTML='<li class="empty">불러오는 중</li>';$('rMe').textContent=fbUser?'':'구글 로그인하면 기록이 올라가요';
