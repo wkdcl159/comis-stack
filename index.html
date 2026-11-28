@@ -218,6 +218,7 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 .rlist li.me{background:var(--y)}.rlist .empty{grid-template-columns:1fr;text-align:center;color:#5b4f63;background:transparent}
 .rme{font-size:11px;color:#5b4f63;text-align:center}
 .lrow .go{padding-left:6px;padding-right:6px}
+.rtop .pill{cursor:pointer}.rtop .pill:active{transform:translateY(2px)}
 /* 하단 조작부 */
 .pad{display:none;width:100%;max-width:520px;margin:0 auto;align-items:center;justify-content:space-between;gap:8px;--c:clamp(44px,12.5vw,60px);--a:clamp(50px,15vw,68px)}
 .dpad{display:grid;grid-template-columns:repeat(3,var(--c));grid-template-rows:repeat(3,var(--c));flex:none}
@@ -874,6 +875,7 @@ async function loadRank(){const L=$('rList');L.innerHTML='<li class="empty">불�
 document.querySelectorAll('.rtabs .opt').forEach(b=>b.onclick=()=>{rTab=b.dataset.rt;document.querySelectorAll('.rtabs .opt').forEach(x=>x.classList.toggle('sel',x===b));sfx.move();loadRank()});
 $('mRank').onclick=()=>{audio.init();sfx.rot();$('mRankP').hidden=false;loadRank()};$('mRankX').onclick=()=>{$('mRankP').hidden=true};
 if(canG)$('mRank').hidden=false;
+{const pl=document.querySelector('.rtop .pill');pl.setAttribute('role','button');pl.setAttribute('aria-label','랭킹 보기');pl.onclick=()=>canG?$('mRank').onclick():(audio.init(),sfx.move(),showRec())}
 /* ===== 화면 전환: 3D 로우폴리 블록이 물결치듯 덮었다가 걷힘 ===== */
 let wiping=false,W3=null;
 function wipe(cb){const w=$('wipe');if(wiping){cb();return}wiping=true;
