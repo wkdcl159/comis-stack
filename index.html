@@ -749,8 +749,9 @@ function loop(t){
   if(camFx.dur){camFx.t+=dt;const p=camFx.t/camFx.dur;if(p>=1)camFx.dur=0;else{const e=p<.12?p/.12:1-(p-.12)/.88;zc=camFx.Z*e*e*(3-2*e)}}
   // 게임 상황: 블록이 높이 쌓이면 위험 — 다가가며 흔들흔들
   const dg=state==='play'?Math.min(1,Math.max(0,(stackH/H-.5)/.3)):0;danger+=(dg-danger)*Math.min(1,dt/500);
-  const zs=danger*.1,sfy=wy(H-stackH);
-  roll+=danger*Math.sin(t*.0022)*.014;oy+=danger*Math.sin(t*.0045)*.12;
+  // 위험해도 보드가 잘리지 않게: 확대·기울임 없이 아주 약한 떨림만
+  const zs=0,sfy=0;
+  oy+=danger*Math.sin(t*.0045)*.04;
   // 조작 중인 블록 쪽으로 살짝 따라감
   const pxT=cur?cellsOf(cur).reduce((a,[x])=>a+wx(x),0)/4*.12:0;panX+=(pxT-panX)*Math.min(1,dt/350);ox+=panX;
   // 레벨 업: 카메라가 한 바퀴 휘돌기
