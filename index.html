@@ -550,6 +550,8 @@ function missionClear(){state='over';won=true;prof.misBest=prof.misBest?Math.min
   if(g.up){flash('LEVEL UP!',1600)}},1500)}
 /* ===== 플레이어 레벨 ===== */
 const prof={lv:1,xp:0,best:0,start:1};try{Object.assign(prof,JSON.parse(localStorage.getItem('lpt3-prof')||'{}'))}catch(e){}
+// 랭킹이 생기기 전 기록도 스탠다드 최고 점수로 옮김 (한 번만)
+if(!prof.mig1){prof.stdBest=Math.max(prof.stdBest||0,prof.best||0,best||0);prof.mig1=1;try{localStorage.setItem('lpt3-prof',JSON.stringify(prof))}catch(e){}}
 const startLv=1;let mode='std',garb=0,won=false;
 const need=lv=>Math.round(100*Math.pow(lv,1.4));
 function saveProf(){try{localStorage.setItem('lpt3-prof',JSON.stringify(prof))}catch(e){}if(typeof cloudSave==='function')cloudSave()}
