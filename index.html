@@ -555,7 +555,7 @@ const need=lv=>Math.round(100*Math.pow(lv,1.4));
 function saveProf(){try{localStorage.setItem('lpt3-prof',JSON.stringify(prof))}catch(e){}if(typeof cloudSave==='function')cloudSave()}
 function gainXp(){const xp=Math.max(5,Math.round(score/20+lines*6+playMs/10000));prof.xp+=xp;let up=false;
  while(prof.xp>=need(prof.lv)){prof.xp-=need(prof.lv);prof.lv++;up=true}
- if(mode==='std')prof.stdBest=Math.max(prof.stdBest||0,score);prof.best=Math.max(prof.best,score);prof.games=(prof.games||0)+1;prof.lines=(prof.lines||0)+lines;if(won)prof.missions=(prof.missions||0)+1;saveProf();return{xp,up}}
+ if(mode==='std')prof.stdBest=Math.max(prof.stdBest||0,score);else prof.misScore=Math.max(prof.misScore||0,score);prof.best=Math.max(prof.best,score);prof.games=(prof.games||0)+1;prof.lines=(prof.lines||0)+lines;if(won)prof.missions=(prof.missions||0)+1;saveProf();return{xp,up}}
 // 점수별 칭호: 최고 점수가 기준을 넘으면 해제, 프로필에서 골라 씀
 const TITLES=[[0,'블록 새내기'],[3000,'블록 초보'],[10000,'블록 고수'],[30000,'테트리스 장인'],[60000,'블록 달인'],[100000,'블록 전설']];
 const topScore=()=>Math.max(prof.best||0,best||0);
@@ -576,7 +576,7 @@ function saveName(){const v=$('nameIn').value.replace(/\s+/g,' ').trim().slice(0
 $('nameX').onclick=()=>{$('mName').hidden=true};$('nameOk').onclick=saveName;
 $('nameIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')saveName();if(e.key==='Escape')$('mName').hidden=true});
 document.querySelector('.prof').onclick=()=>{audio.init();sfx.move();openName()};
-function showRec(){$('recList').innerHTML=[['플레이',(prof.games||0)+'번'],['누적 줄',(prof.lines||0)+'줄'],['미션 성공',(prof.missions||0)+'번'],['최고 점수',Math.max(prof.best,best).toLocaleString()],['미션 최고 기록',prof.misBest?fmtT(prof.misBest):'-'],['플레이어',`Lv ${prof.lv}`]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('mRecP').hidden=false}
+function showRec(){$('recList').innerHTML=[['플레이',(prof.games||0)+'번'],['누적 줄',(prof.lines||0)+'줄'],['미션 성공',(prof.missions||0)+'번'],['최고 점수',Math.max(prof.best,best).toLocaleString()],['미션 최고 점수',(prof.misScore||0).toLocaleString()],['미션 최단 클리어',prof.misBest?fmtT(prof.misBest):'-'],['플레이어',`Lv ${prof.lv}`]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('mRecP').hidden=false}
 $('mStart').onclick=()=>{audio.init();sfx.rot();$('mModes').hidden=false};
 $('mBack').onclick=()=>{sfx.move();$('mModes').hidden=true};
 $('mStd').onclick=()=>{mode='std';wipe(start)};$('mMis').onclick=()=>{mode='mis';wipe(start)};
@@ -862,7 +862,7 @@ async function gLogin(){try{const f=await fbInit();if(fbUser){await f.A.signOut(
  catch(e){console.error(e);$('gState').textContent='로그인 실패 · 다시 시도해 주세요'}}
 function mergeCloud(c){if(!c)return;const p=c.prof||{};
  if((p.lv||1)>prof.lv||((p.lv||1)===prof.lv&&(p.xp||0)>prof.xp)){prof.lv=p.lv||1;prof.xp=p.xp||0}
- for(const k of['best','games','lines','missions','stdBest'])prof[k]=Math.max(prof[k]||0,p[k]||0);if(p.misBest)prof.misBest=prof.misBest?Math.min(prof.misBest,p.misBest):p.misBest;
+ for(const k of['best','games','lines','missions','stdBest','misScore'])prof[k]=Math.max(prof[k]||0,p[k]||0);if(p.misBest)prof.misBest=prof.misBest?Math.min(prof.misBest,p.misBest):p.misBest;
  if(!prof.name&&p.name)prof.name=p.name;if(!prof.title&&p.title)prof.title=p.title;if(c.cfg)Object.assign(cfg,c.cfg)}
 async function onUser(u){fbUser=u;gUi();if(!u)return;
  try{const f=fb,r=f.F.doc(f.db,'tetori',u.uid),d=await f.F.getDoc(r);if(d.exists())mergeCloud(d.data());
@@ -871,19 +871,19 @@ async function onUser(u){fbUser=u;gUi();if(!u)return;
   applyKeys();applyVol();renderMenu();cloudSave(true)}catch(e){console.error(e);$('gState').textContent='불러오는 중 실패 · 다시 시도해 주세요'}}
 function cloudSave(now){if(!fbUser||!fb)return;clearTimeout(cloudT);cloudT=setTimeout(()=>{const f=fb;
  f.F.setDoc(f.F.doc(f.db,'tetori',fbUser.uid),{prof:{...prof,best:Math.max(prof.best||0,best)},cfg,at:f.F.serverTimestamp()},{merge:true}).catch(e=>console.error(e));
- if((prof.stdBest||0)>0||prof.misBest)f.F.setDoc(f.F.doc(f.db,'tetori_rank',fbUser.uid),{name:(prof.name||'PLAYER').slice(0,10),lv:prof.lv,std:prof.stdBest||0,mis:prof.misBest||0,at:f.F.serverTimestamp()}).catch(e=>console.error(e))},now?50:1200)}
+ if((prof.stdBest||0)>0||(prof.misScore||0)>0)f.F.setDoc(f.F.doc(f.db,'tetori_rank',fbUser.uid),{name:(prof.name||'PLAYER').slice(0,10),lv:prof.lv,std:prof.stdBest||0,misS:prof.misScore||0,mis:prof.misBest||0,at:f.F.serverTimestamp()}).catch(e=>console.error(e))},now?50:1200)}
 if(canG){$('mG').hidden=false;$('gSec').hidden=false;fbInit().catch(e=>console.error(e))}
 $('mG').onclick=()=>{audio.init();sfx.move();if(!fbUser)gLogin()};$('gBtn').onclick=gLogin;
 let rTab='std';
 const fmtT=ms=>{const t=Math.floor(ms/1000);return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
 async function loadRank(){const L=$('rList');L.innerHTML='<li class="empty">불러오는 중</li>';$('rMe').textContent=fbUser?'':'구글 로그인하면 기록이 올라가요';
  try{const f=await fbInit(),F=f.F,col=F.collection(f.db,'tetori_rank');
-  const q=rTab==='std'?F.query(col,F.orderBy('std','desc'),F.limit(30)):F.query(col,F.where('mis','>',0),F.orderBy('mis','asc'),F.limit(30));
-  const snap=await F.getDocs(q),rows=[];snap.forEach(d=>{const v=d.data();if(rTab==='std'&&!(v.std>0))return;rows.push({id:d.id,...v})});
+  const key=rTab==='std'?'std':'misS',q=F.query(col,F.orderBy(key,'desc'),F.limit(30));
+  const snap=await F.getDocs(q),rows=[];snap.forEach(d=>{const v=d.data();if(!(v[key]>0))return;rows.push({id:d.id,...v})});
   L.textContent='';if(!rows.length){L.innerHTML='<li class="empty">아직 기록이 없어요</li>';return}
   rows.forEach((r,i)=>{const li=document.createElement('li');if(fbUser&&r.id===fbUser.uid)li.className='me';
    const b=document.createElement('b'),n=document.createElement('span'),v=document.createElement('i');
-   b.textContent='#'+(i+1);n.textContent=`${r.name||'PLAYER'} · Lv ${r.lv||1}`;v.textContent=rTab==='std'?(r.std||0).toLocaleString():fmtT(r.mis);
+   b.textContent='#'+(i+1);n.textContent=`${r.name||'PLAYER'} · Lv ${r.lv||1}`;v.textContent=(r[key]||0).toLocaleString();
    li.append(b,n,v);L.appendChild(li)})}
  catch(e){console.error(e);L.innerHTML='<li class="empty">불러오는 중 실패 · 다시 시도해 주세요</li>'}}
 document.querySelectorAll('.rtabs .opt').forEach(b=>b.onclick=()=>{rTab=b.dataset.rt;document.querySelectorAll('.rtabs .opt').forEach(x=>x.classList.toggle('sel',x===b));sfx.move();loadRank()});
