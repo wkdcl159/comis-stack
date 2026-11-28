@@ -196,6 +196,9 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 .av img{clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));background:#241b2c}
 #over{z-index:6;background:rgba(14,9,20,.78)}
 #cut{z-index:4}#boom{z-index:4}#msg{z-index:5}
+.app.jolt{animation:ajolt var(--jd,.4s) linear}
+@keyframes ajolt{0%{transform:translate(0,0)}10%{transform:translate(calc(var(--ji)*-1),var(--ji))}20%{transform:translate(var(--ji),calc(var(--ji)*-.6))}35%{transform:translate(calc(var(--ji)*-.7),calc(var(--ji)*.5))}50%{transform:translate(calc(var(--ji)*.5),calc(var(--ji)*-.4))}70%{transform:translate(calc(var(--ji)*-.25),calc(var(--ji)*.2))}100%{transform:translate(0,0)}}
+@media(prefers-reduced-motion:reduce){.app.jolt{animation:none}}
 /* 하단 조작부 */
 .pad{display:none;width:100%;max-width:520px;margin:0 auto;align-items:center;justify-content:space-between;gap:8px;--c:clamp(44px,12.5vw,60px);--a:clamp(50px,15vw,68px)}
 .dpad{display:grid;grid-template-columns:repeat(3,var(--c));grid-template-rows:repeat(3,var(--c));flex:none}
@@ -439,7 +442,7 @@ function rotate(dir){if(!active())return;const nc=rotCells(cur,dir);for(const[kx
 function move(dx){if(active()&&fits(cur,dx,0)){cur.x+=dx;touched();sfx.move()}}
 function soft(){if(active()&&fits(cur,0,1)){cur.y++;score+=1;dropT=0;syncCur();ui()}}
 function hard(){if(!active())return;const from=cellsOf(cur);let d=0;while(fits(cur,0,1)){cur.y++;d++}score+=d*2;syncCur();
- if(d>0){trail(from,d,cur.t);audio.noise(now(),.14,.18,2500)}if(shake<.3){shake=.3;shakeAmp=.5;shakeX=0}lock(true)}
+ if(d>0){trail(from,d,cur.t);audio.noise(now(),.14,.18,2500)}if(shake<.5){shake=.5;shakeAmp=.95;shakeX=0}jolt(7,260);lock(true)}
 function doHold(){if(!active()||!canHold)return;const t=cur.t;curObjs.forEach(o=>root.remove(o));
  const nt=hold||take();hold=t;newPiece(nt);canHold=false;sfx.hold();previews()}
 function ghostY(){let d=0;while(fits(cur,0,d+1))d++;return d}
@@ -458,9 +461,9 @@ function lock(isHard){
  full.forEach(r=>{grid[r].forEach(c=>{c.o.userData.clr=1;burst(c.o.position,c.t,big)});glow(r,big)});
  sfx.clear(n,combo);
  const fy=full.reduce((a,r)=>a+wy(r),0)/n,cz=Math.min(.08,.02*combo);
- camFx={t:0,dur:big?1900+150*n:650,Z:(big?.15+.035*n:.07)+cz,fy};
- if(big){audio.tone(now(),95,.5,{type:'triangle',vol:.55,slide:32});audio.noise(now(),.4,.25,300);shake=.6+.15*n;shakeAmp=.26+.13*n;shakeX=1}
- else if(combo>=2){shake=.35;shakeAmp=.25;shakeX=1}
+ camFx={t:0,dur:big?2000+150*n:800,Z:(big?.22+.05*n:.12)+cz,fy};if(!big){shake=Math.max(shake,.35);shakeAmp=.45;shakeX=1;jolt(5,280)}
+ if(big){audio.tone(now(),95,.5,{type:'triangle',vol:.55,slide:32});audio.noise(now(),.4,.25,300);shake=.9+.25*n;shakeAmp=.45+.2*n;shakeX=1;jolt(8+5*n,900+120*n)}
+ else if(combo>=1){shake=.5+.1*Math.min(combo,5);shakeAmp=.5;shakeX=1;jolt(6+2*Math.min(combo,5),400)}
  if(big)react('surprise',n===4?'대박!':'우와!!',2200);else if(combo>=1)react('surprise','최고야!',1600);else react('happy','나이스!',1200);
  const words=['','','DOUBLE!','TRIPLE!','TETRIS!'][n],cw=combo>=1?`COMBO x${combo+1}`:'';
  if(big)cutIn('surprise',words,cw,n===4?'#ff5d73':'#ffd23f');else if(cw)flash(cw,1000);
@@ -552,7 +555,7 @@ function end(){state='over';ghosts.forEach(g=>g.visible=false);ui();
  objs.slice(0,60).forEach(o=>burst(o.position,o.userData.t,true));
  // 화면: 하얀 섬광 + 크게 흔들림 + 순간 확대
  const b=$('boom');b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
- shake=1.4;shakeAmp=.9;shakeX=1;camFx={t:0,dur:900,Z:.12,fy:0};
+ shake=2.2;shakeAmp=1.3;shakeX=1;camFx={t:0,dur:900,Z:.18,fy:0};jolt(18,1100);
  sfx.boom();react('cry','끝났어…',99999);setTimeout(()=>{if(state==='over')cutIn('cry','GAME OVER','','#4f7bff')},350);
  clearTimeout(overTimer);overTimer=setTimeout(()=>{if(state!=='over')return;sfx.over();
   const g=gainXp();
@@ -758,15 +761,17 @@ function loop(t){
   const dg=state==='play'?Math.min(1,Math.max(0,(stackH/H-.5)/.3)):0;danger+=(dg-danger)*Math.min(1,dt/500);
   // 위험해도 보드가 잘리지 않게: 확대·기울임 없이 아주 약한 떨림만
   const zs=0,sfy=0;
-  oy+=danger*Math.sin(t*.0045)*.04;
+  oy+=danger*Math.sin(t*.0045)*.12;ox+=danger*Math.sin(t*.0031)*.08;
+  // 위험할 때 심장 박동처럼 쿵쿵 (살짝만 당겨서 보드는 거의 안 잘림)
+  {const hb=(t%850)/850;zc+=danger*(hb<.12?Math.sin(hb/.12*Math.PI)*.035:0)}
   // 조작 중인 블록 쪽으로 살짝 따라감
   const pxT=cur?cellsOf(cur).reduce((a,[x])=>a+wx(x),0)/4*.12:0;panX+=(pxT-panX)*Math.min(1,dt/350);ox+=panX;
   // 레벨 업: 카메라가 한 바퀴 휘돌기
-  if(orbit.dur){orbit.t+=dt;const p=orbit.t/orbit.dur;if(p>=1)orbit.dur=0;else{ox+=Math.sin(p*Math.PI*2)*3.2*(1-p);oy+=Math.sin(p*Math.PI)*1.2}}
+  if(orbit.dur){orbit.t+=dt;const p=orbit.t/orbit.dur;if(p>=1)orbit.dur=0;else{ox+=Math.sin(p*Math.PI*2)*5*(1-p);oy+=Math.sin(p*Math.PI)*1.2}}
   // 게임 오버: 천천히 뒤로 빠지며 기울어짐
   let zo=0;if(state==='over'&&!won){overT+=dt;const e=Math.min(1,overT/1600),ee=e*e*(3-2*e);zo=-.12*ee;roll+=.05*ee;oy-=1.2*ee}
   if(shake>0){shake=Math.max(0,shake-dt/(shakeX?1100:380));const a=shake*shakeAmp;
-   oy+=-Math.sin(t*.09)*a;if(shakeX){ox+=Math.sin(t*.073)*a;roll+=Math.sin(t*.05)*shake*.025}}
+   oy+=-Math.sin(t*.09)*a;if(shakeX){ox+=Math.sin(t*.073)*a;roll+=Math.sin(t*.05)*shake*.05}}
   let fy=0;const zp=zc+zs;if(zp>0)fy=(zc*camFx.fy+zs*sfy)/zp;
   if(reduce){ox=oy=roll=0}
   placeCam(ox,oy,reduce?zp*.4:zp+zo,fy,roll);
@@ -794,6 +799,8 @@ function pedestal(){const cv2=$('pedCv');let r;try{r=new T.WebGLRenderer({canvas
  (function fr(t){requestAnimationFrame(fr);if($('menu').hidden||!$('intro').hidden&&false)return;
   grp.rotation.y=t*.0004;ring.rotation.y=-t*.0007;ring.children.forEach((c,i)=>{c.position.y=-.1+Math.sin(t*.003+i)*.18;c.rotation.x=t*.002+i;c.rotation.y=t*.0015})
   ;r.render(sc,cam3)})(0)}
+// 화면 전체(점수줄·버튼까지) 덜컹
+function jolt(px,ms){const a=document.querySelector('.app');a.style.setProperty('--ji',px+'px');a.style.setProperty('--jd',ms+'ms');a.classList.remove('jolt');void a.offsetWidth;a.classList.add('jolt')}
 /* ===== 화면 전환: 3D 로우폴리 블록이 물결치듯 덮었다가 걷힘 ===== */
 let wiping=false,W3=null;
 function wipe(cb){const w=$('wipe');if(wiping){cb();return}wiping=true;
