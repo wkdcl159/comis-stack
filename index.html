@@ -450,7 +450,7 @@ function lock(isHard){
  cs.forEach(([a,b],i)=>{grid[b][a]={t:cur.t,o:curObjs[i]};curObjs[i].userData.sq=isHard?1:.55});
  cs.forEach(([a,b])=>{if(!cs.some(([a2,b2])=>a2===a&&b2===b+1))dust(wx(a),wy(b)-.5,isHard?3:1)});cur=null;curObjs=[];sfx.lock();
  const full=[];grid.forEach((r,i)=>{if(r.every(Boolean))full.push(i)});
- if(!full.length){combo=-1;calcStack();spawn();return}
+ if(!full.length){combo=-1;calcStack();ui();spawn();return}
  const n=full.length,big=n>=2;combo++;
  // 여러 줄은 천천히: 지워지는 시간, 줌, 흔들림 모두 길게
  clearing={rows:full,t:0,dur:big?1150+40*n:260};
