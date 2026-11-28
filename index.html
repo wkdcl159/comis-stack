@@ -199,6 +199,12 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 .app.jolt{animation:ajolt var(--jd,.4s) linear}
 @keyframes ajolt{0%{transform:translate(0,0)}10%{transform:translate(calc(var(--ji)*-1),var(--ji))}20%{transform:translate(var(--ji),calc(var(--ji)*-.6))}35%{transform:translate(calc(var(--ji)*-.7),calc(var(--ji)*.5))}50%{transform:translate(calc(var(--ji)*.5),calc(var(--ji)*-.4))}70%{transform:translate(calc(var(--ji)*-.25),calc(var(--ji)*.2))}100%{transform:translate(0,0)}}
 @media(prefers-reduced-motion:reduce){.app.jolt{animation:none}}
+.prof{cursor:pointer}.prof:active{transform:translateY(2px)}
+.nin{width:100%;font:700 22px DotKR,system-ui,sans-serif;text-align:center;padding:12px 10px;border:0;outline:0;background:#241b2c;color:#fff;
+ clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));
+ box-shadow:inset 0 3px 0 #0e0a14,inset 0 -3px 0 #3d3150}
+.nin:focus{background:#2e2438;box-shadow:inset 0 3px 0 #0e0a14,inset 0 -3px 0 #ffd23f}
+.nhint{font-size:11px;color:#5b4f63;margin-top:-6px}
 /* 하단 조작부 */
 .pad{display:none;width:100%;max-width:520px;margin:0 auto;align-items:center;justify-content:space-between;gap:8px;--c:clamp(44px,12.5vw,60px);--a:clamp(50px,15vw,68px)}
 .dpad{display:grid;grid-template-columns:repeat(3,var(--c));grid-template-rows:repeat(3,var(--c));flex:none}
@@ -227,7 +233,7 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
   <div class="ltop">
    <div class="prof px">
     <div class="av"><img src="tetori/face.webp" alt=""></div>
-    <div class="pinfo"><small id="pTitle">블록 새내기</small><b>PLAYER</b><div class="xpbar" id="xpBar"></div><small class="xpt" id="pXp">0 / 100 EXP</small></div>
+    <div class="pinfo"><small id="pTitle">블록 새내기</small><b id="pName">PLAYER</b><div class="xpbar" id="xpBar"></div><small class="xpt" id="pXp">0 / 100 EXP</small></div>
     <div class="plv" id="pLv">Lv 1</div>
    </div>
    <div class="rtop"><button class="ib px" id="mSet" aria-label="설정"><svg viewBox="0 0 8 8"><rect x="3" y="0" width="2" height="1"/><rect x="3" y="7" width="2" height="1"/><rect x="0" y="3" width="1" height="2"/><rect x="7" y="3" width="1" height="2"/><rect x="1" y="1" width="6" height="6"/><rect x="3" y="3" width="2" height="2" fill="#ffd23f"/></svg></button><div class="pill px"><svg viewBox="0 0 8 8" class="tr"><rect x="1" y="0" width="6" height="1"/><rect x="0" y="1" width="1" height="2"/><rect x="7" y="1" width="1" height="2"/><rect x="1" y="1" width="6" height="3"/><rect x="2" y="4" width="4" height="1"/><rect x="3" y="5" width="2" height="1"/><rect x="2" y="6" width="4" height="2"/></svg><span id="pBest">0</span></div></div>
@@ -243,6 +249,9 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
   <div class="modal" id="mModes" hidden><div class="mpanel px"><b class="mt">게임 모드</b>
    <div class="mcards"><button class="mcard px" id="mStd"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="3" y="0" width="3" height="1" fill="#b56cf0"/><rect x="4" y="1" width="1" height="1" fill="#b56cf0"/><rect x="0" y="7" width="10" height="3" fill="#36c5f0"/><rect x="6" y="7" width="1" height="1" fill="#241b2c"/><rect x="2" y="6" width="3" height="1" fill="#ffd23f"/></svg><b>STANDARD</b><small>끝없이 쌓고 지우기</small></button><button class="mcard px mis" id="mMis"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="0" y="3" width="10" height="7" fill="#8f86a6"/><rect x="2" y="3" width="1" height="1" fill="#241b2c"/><rect x="6" y="4" width="1" height="1" fill="#241b2c"/><rect x="4" y="6" width="1" height="1" fill="#241b2c"/><rect x="8" y="8" width="1" height="1" fill="#241b2c"/><rect x="1" y="5" width="1" height="1" fill="#241b2c"/><rect x="4" y="0" width="2" height="2" fill="#ff5d73"/></svg><b>MISSION</b><small>미리 쌓인 블록<br>모두 지우기</small></button></div>
    <button class="go px sub" id="mBack">닫기</button></div></div>
+  <div class="modal" id="mName" hidden><div class="mpanel px"><b class="mt">NICKNAME</b>
+   <input id="nameIn" class="nin" maxlength="10" autocomplete="off" spellcheck="false" aria-label="닉네임"><small class="nhint">최대 10자</small>
+   <div class="lrow"><button class="go px sub" id="nameX">취소</button><button class="go px" id="nameOk">저장</button></div></div></div>
   <div class="modal" id="mRecP" hidden><div class="mpanel px"><b class="mt">나의 기록</b><dl class="rec" id="recList"></dl><button class="go px sub" id="mRecX">닫기</button></div></div>
  </div>
  <div class="hud">
@@ -525,11 +534,16 @@ function gainXp(){const xp=Math.max(5,Math.round(score/20+lines*6+playMs/10000))
  prof.best=Math.max(prof.best,score);prof.games=(prof.games||0)+1;prof.lines=(prof.lines||0)+lines;if(won)prof.missions=(prof.missions||0)+1;saveProf();return{xp,up}}
 const TITLES=[[15,'블록 전설'],[10,'블록 달인'],[6,'테트리스 장인'],[3,'블록 고수'],[1,'블록 새내기']];
 function renderMenu(){
- $('pLv').textContent='Lv '+prof.lv;$('pTitle').textContent=TITLES.find(([l])=>prof.lv>=l)[1];
+ $('pName').textContent=prof.name||'PLAYER';$('pLv').textContent='Lv '+prof.lv;$('pTitle').textContent=TITLES.find(([l])=>prof.lv>=l)[1];
  const n=need(prof.lv);$('pXp').textContent=`${prof.xp} / ${n} EXP`;
  $('pBest').textContent=Math.max(prof.best,best).toLocaleString();
  const r=prof.xp/n*10;$('xpBar').innerHTML=[...Array(10)].map((_,i)=>`<s class="${i<Math.floor(r)?'f':(i<r?'h':'')}"></s>`).join('');
- $('mModes').hidden=true;$('mRecP').hidden=true}
+ $('mModes').hidden=true;$('mRecP').hidden=true;$('mName').hidden=true}
+function openName(){$('nameIn').value=prof.name||'';$('mName').hidden=false;setTimeout(()=>{try{$('nameIn').focus()}catch(e){}},50)}
+function saveName(){const v=$('nameIn').value.replace(/\s+/g,' ').trim().slice(0,10);prof.name=v||'';saveProf();$('mName').hidden=true;renderMenu();sfx.level()}
+$('nameX').onclick=()=>{$('mName').hidden=true};$('nameOk').onclick=saveName;
+$('nameIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')saveName();if(e.key==='Escape')$('mName').hidden=true});
+document.querySelector('.prof').onclick=()=>{audio.init();sfx.move();openName()};
 function showRec(){$('recList').innerHTML=[['플레이',(prof.games||0)+'번'],['누적 줄',(prof.lines||0)+'줄'],['미션 성공',(prof.missions||0)+'번'],['최고 점수',Math.max(prof.best,best).toLocaleString()],['플레이어',`Lv ${prof.lv}`]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('mRecP').hidden=false}
 $('mStart').onclick=()=>{audio.init();sfx.rot();$('mModes').hidden=false};
 $('mBack').onclick=()=>{sfx.move();$('mModes').hidden=true};
