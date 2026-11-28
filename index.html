@@ -396,8 +396,14 @@ function layout(){
  if(frames[2]){scene.remove(frames[2]);frames[2]=null}tetW=null;
  const left=portrait?-6.15:-sx-fw/2-.1,right=sx+fw/2+.1,box=[left,right,-11.05,Math.max(10.15,top+.1)];
  const cx=(box[0]+box[1])/2,cy=(box[2]+box[3])/2,hw=(box[1]-box[0])/2,hh=(box[3]-box[2])/2,tf=Math.tan(cam.fov*Math.PI/360);
- const d=Math.max(hh/tf,hw/(tf*cam.aspect))*1.0+.45;
- cam.userData={cx,cy,d,bx:hw};placeCam(0,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ let d=Math.max(hh/tf,hw/(tf*cam.aspect))+.45;
+ cam.userData={cx,cy,d,bx:hw};cam.updateProjectionMatrix();
+ // 원근 때문에 앞으로 튀어나온 블록 면이 화면 밖으로 나가지 않게: 실제 모서리를 화면에 비춰 보고 다 들어올 때까지 뒤로 뺌
+ const pv=new T.Vector3(),M=.94;
+ for(let i=0;i<8;i++){placeCam(0,0);cam.updateMatrixWorld();let m=0;
+  for(const x of[box[0],box[1]])for(const y of[box[2],box[3]])for(const z of[-.7,.7]){pv.set(x,y,z).project(cam);m=Math.max(m,Math.abs(pv.x),Math.abs(pv.y))}
+  if(m<=M)break;d*=1+(m-M)*1.05+.005;cam.userData.d=d}
+ placeCam(0,0);cam.updateMatrixWorld();
  placeTet(w,h);
 }
 // 테토리 자리: 창 안쪽 칸을 화면 픽셀로 옮김 (카메라가 움직여도 따라감)
