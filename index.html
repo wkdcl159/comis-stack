@@ -219,6 +219,11 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 .rme{font-size:11px;color:#5b4f63;text-align:center}
 .lrow .go{padding-left:6px;padding-right:6px}
 .rtop .pill{cursor:pointer}.rtop .pill:active{transform:translateY(2px)}
+.tsub{font:700 15px DotKR,monospace;align-self:flex-start;margin-top:2px}
+.tlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.tl{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 13px!important;font:700 15px DotKR,monospace;color:var(--ink);--face:#e8e4ef;cursor:pointer}
+.tl small{font:400 11px DotKR,monospace;color:#5b4f63}.tl.sel{--face:var(--y)}.tl.lock{--face:#9d95a8;cursor:default;opacity:.75}
+.set .gsec{border-top-color:#3d3150;max-width:330px}.set .gsec small{color:#cfc6dc}
 /* 하단 조작부 */
 .pad{display:none;width:100%;max-width:520px;margin:0 auto;align-items:center;justify-content:space-between;gap:8px;--c:clamp(44px,12.5vw,60px);--a:clamp(50px,15vw,68px)}
 .dpad{display:grid;grid-template-columns:repeat(3,var(--c));grid-template-rows:repeat(3,var(--c));flex:none}
@@ -263,10 +268,10 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
   <div class="modal" id="mModes" hidden><div class="mpanel px"><b class="mt">게임 모드</b>
    <div class="mcards"><button class="mcard px" id="mStd"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="3" y="0" width="3" height="1" fill="#b56cf0"/><rect x="4" y="1" width="1" height="1" fill="#b56cf0"/><rect x="0" y="7" width="10" height="3" fill="#36c5f0"/><rect x="6" y="7" width="1" height="1" fill="#241b2c"/><rect x="2" y="6" width="3" height="1" fill="#ffd23f"/></svg><b>STANDARD</b><small>끝없이 쌓고 지우기</small></button><button class="mcard px mis" id="mMis"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="0" y="3" width="10" height="7" fill="#8f86a6"/><rect x="2" y="3" width="1" height="1" fill="#241b2c"/><rect x="6" y="4" width="1" height="1" fill="#241b2c"/><rect x="4" y="6" width="1" height="1" fill="#241b2c"/><rect x="8" y="8" width="1" height="1" fill="#241b2c"/><rect x="1" y="5" width="1" height="1" fill="#241b2c"/><rect x="4" y="0" width="2" height="2" fill="#ff5d73"/></svg><b>MISSION</b><small>미리 쌓인 블록<br>모두 지우기</small></button></div>
    <button class="go px sub" id="mBack">닫기</button></div></div>
-  <div class="modal" id="mName" hidden><div class="mpanel px"><b class="mt">NICKNAME</b>
-   <input id="nameIn" class="nin" maxlength="10" autocomplete="off" spellcheck="false" aria-label="닉네임"><small class="nhint">최대 10자</small>
-   <div class="lrow"><button class="go px sub" id="nameX">취소</button><button class="go px" id="nameOk">저장</button></div>
-   <div class="gsec" id="gSec" hidden><small id="gState">구글 계정으로 저장하면 다른 기기에서도 이어져요</small><button class="go px sub gbtn" id="gBtn"><svg viewBox="0 0 48 48" aria-hidden="true" style="width:18px;height:18px"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span id="gBtnT">구글 로그인</span></button></div></div></div>
+  <div class="modal" id="mName" hidden><div class="mpanel px"><b class="mt">PROFILE</b>
+   <input id="nameIn" class="nin" maxlength="10" autocomplete="off" spellcheck="false" aria-label="닉네임"><small class="nhint">닉네임 · 최대 10자</small>
+   <b class="tsub">칭호</b><div class="tlist" id="tList"></div>
+   <div class="lrow"><button class="go px sub" id="nameX">취소</button><button class="go px" id="nameOk">저장</button></div></div></div>
   <div class="modal" id="mRankP" hidden><div class="mpanel px"><b class="mt">RANKING</b>
    <div class="rtabs"><button class="opt px sel" data-rt="std">STANDARD</button><button class="opt px" data-rt="mis">MISSION</button></div>
    <ol class="rlist" id="rList"></ol><small class="rme" id="rMe"></small><button class="go px sub" id="mRankX">닫기</button></div></div>
@@ -299,6 +304,7 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
     </div></div>
    <div class="srow"><b>배경음</b><div class="vol"><button class="vb px" data-v="bgm" data-d="-1" aria-label="배경음 줄이기">◀</button><i class="gauge" id="g-bgm"></i><button class="vb px" data-v="bgm" data-d="1" aria-label="배경음 키우기">▶</button></div></div>
    <div class="srow"><b>효과음</b><div class="vol"><button class="vb px" data-v="sfx" data-d="-1" aria-label="효과음 줄이기">◀</button><i class="gauge" id="g-sfx"></i><button class="vb px" data-v="sfx" data-d="1" aria-label="효과음 키우기">▶</button></div></div>
+   <div class="gsec" id="gSec" hidden><small id="gState">구글 계정으로 저장하면 다른 기기에서도 이어져요</small><button class="go px sub gbtn" id="gBtn"><svg viewBox="0 0 48 48" aria-hidden="true" style="width:18px;height:18px"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span id="gBtnT">구글 로그인</span></button></div>
    <button class="go px" id="setClose">닫기</button>
   </div>
   <div class="tet" id="tet"><div class="bub px" id="tetB"></div><div class="tw" id="tetW"><img id="tetI" alt="테토리" src="tetori/happy.webp"></div></div>
@@ -550,15 +556,23 @@ function saveProf(){try{localStorage.setItem('lpt3-prof',JSON.stringify(prof))}c
 function gainXp(){const xp=Math.max(5,Math.round(score/20+lines*6+playMs/10000));prof.xp+=xp;let up=false;
  while(prof.xp>=need(prof.lv)){prof.xp-=need(prof.lv);prof.lv++;up=true}
  if(mode==='std')prof.stdBest=Math.max(prof.stdBest||0,score);prof.best=Math.max(prof.best,score);prof.games=(prof.games||0)+1;prof.lines=(prof.lines||0)+lines;if(won)prof.missions=(prof.missions||0)+1;saveProf();return{xp,up}}
-const TITLES=[[15,'블록 전설'],[10,'블록 달인'],[6,'테트리스 장인'],[3,'블록 고수'],[1,'블록 새내기']];
+// 점수별 칭호: 최고 점수가 기준을 넘으면 해제, 프로필에서 골라 씀
+const TITLES=[[0,'블록 새내기'],[3000,'블록 초보'],[10000,'블록 고수'],[30000,'테트리스 장인'],[60000,'블록 달인'],[100000,'블록 전설']];
+const topScore=()=>Math.max(prof.best||0,best||0);
+const curTitle=()=>{const ok=TITLES.filter(([n])=>topScore()>=n);const pick=ok.find(([,t])=>t===prof.title);return(pick||ok[ok.length-1])[1]};
 function renderMenu(){
- $('pName').textContent=prof.name||'PLAYER';$('pLv').textContent='Lv '+prof.lv;$('pTitle').textContent=TITLES.find(([l])=>prof.lv>=l)[1];
+ $('pName').textContent=prof.name||'PLAYER';$('pLv').textContent='Lv '+prof.lv;$('pTitle').textContent=curTitle();
  const n=need(prof.lv);$('pXp').textContent=`${prof.xp} / ${n} EXP`;
  $('pBest').textContent=Math.max(prof.best,best).toLocaleString();
  const r=prof.xp/n*10;$('xpBar').innerHTML=[...Array(10)].map((_,i)=>`<s class="${i<Math.floor(r)?'f':(i<r?'h':'')}"></s>`).join('');
  $('mModes').hidden=true;$('mRecP').hidden=true;$('mName').hidden=true;$('mRankP').hidden=true}
-function openName(){$('nameIn').value=prof.name||'';$('mName').hidden=false;setTimeout(()=>{try{$('nameIn').focus()}catch(e){}},50)}
-function saveName(){const v=$('nameIn').value.replace(/\s+/g,' ').trim().slice(0,10);prof.name=v||'';saveProf();$('mName').hidden=true;renderMenu();sfx.level()}
+let pickT='';
+function renderTitles(){const L=$('tList');L.textContent='';TITLES.forEach(([n,t])=>{const b=document.createElement('button'),open=topScore()>=n;
+  b.className='tl px'+(open?'':' lock')+(t===pickT?' sel':'');const nm=document.createElement('span');nm.textContent=t;const sm=document.createElement('small');
+  sm.textContent=open?(t===pickT?'사용 중':(n?`점수 ${n.toLocaleString()} 이상`:'기본')):`점수 ${n.toLocaleString()} 달성 시`;b.append(nm,sm);
+  b.onclick=()=>{if(!open){sfx.move();return}pickT=t;sfx.rot();renderTitles()};L.appendChild(b)})}
+function openName(){$('nameIn').value=prof.name||'';pickT=curTitle();renderTitles();$('mName').hidden=false}
+function saveName(){const v=$('nameIn').value.replace(/\s+/g,' ').trim().slice(0,10);prof.name=v||'';prof.title=pickT;saveProf();$('mName').hidden=true;renderMenu();sfx.level()}
 $('nameX').onclick=()=>{$('mName').hidden=true};$('nameOk').onclick=saveName;
 $('nameIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')saveName();if(e.key==='Escape')$('mName').hidden=true});
 document.querySelector('.prof').onclick=()=>{audio.init();sfx.move();openName()};
@@ -849,7 +863,7 @@ async function gLogin(){try{const f=await fbInit();if(fbUser){await f.A.signOut(
 function mergeCloud(c){if(!c)return;const p=c.prof||{};
  if((p.lv||1)>prof.lv||((p.lv||1)===prof.lv&&(p.xp||0)>prof.xp)){prof.lv=p.lv||1;prof.xp=p.xp||0}
  for(const k of['best','games','lines','missions','stdBest'])prof[k]=Math.max(prof[k]||0,p[k]||0);if(p.misBest)prof.misBest=prof.misBest?Math.min(prof.misBest,p.misBest):p.misBest;
- if(!prof.name&&p.name)prof.name=p.name;if(c.cfg)Object.assign(cfg,c.cfg)}
+ if(!prof.name&&p.name)prof.name=p.name;if(!prof.title&&p.title)prof.title=p.title;if(c.cfg)Object.assign(cfg,c.cfg)}
 async function onUser(u){fbUser=u;gUi();if(!u)return;
  try{const f=fb,r=f.F.doc(f.db,'tetori',u.uid),d=await f.F.getDoc(r);if(d.exists())mergeCloud(d.data());
   if(!prof.name&&u.displayName)prof.name=u.displayName.slice(0,10);
