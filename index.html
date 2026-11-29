@@ -262,6 +262,19 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 .fin.run b{animation:fword 1.9s ease forwards}
 @keyframes fword{0%,12%{opacity:0;transform:translateY(-30px)}22%,82%{opacity:1;transform:none}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.manga.run .mpan,.fin.run img{animation-duration:.01s;animation-fill-mode:both;transform:none}}
+/* PC 가로 화면 로비: 왼쪽 큰 테토리 + 발판, 오른쪽 로고와 버튼 */
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+ .menu{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:4vw;padding:22px 6vw 4vh}
+ .ltop{grid-column:1/-1;grid-row:1;zoom:1.35}
+ .lmid{display:contents}
+ .l3d.ml{grid-column:2;grid-row:2;align-self:end;margin:0 0 3vh}.l3d.ml .l3i{width:min(38vw,620px)}
+ .mhero{grid-column:1;grid-row:2/4;height:100%;min-height:0}
+ .mhero img{max-height:none;height:calc(100% - 9vh);max-width:100%}
+ .ped{width:min(80%,460px)}
+ .mhero .bub{left:64%;top:6%;zoom:1.4}
+ .lbot{grid-column:2;grid-row:3;align-self:start;zoom:1.35;padding-bottom:6vh}
+ .modal .mpanel{zoom:1.25}
+}
 /* 하단 조작부 */
 .pad{display:none;width:100%;max-width:520px;margin:0 auto;align-items:center;justify-content:space-between;gap:8px;--c:clamp(44px,12.5vw,60px);--a:clamp(50px,15vw,68px)}
 .dpad{display:grid;grid-template-columns:repeat(3,var(--c));grid-template-rows:repeat(3,var(--c));flex:none}
