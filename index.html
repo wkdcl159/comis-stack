@@ -297,25 +297,25 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 
 /* ===== 코미스 콤보: 4줄 한 번에 ===== */
 .ccx{position:absolute;inset:0;z-index:4;pointer-events:none;visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.ccx.run{visibility:visible;animation:ccbg 2.2s linear forwards}
-@keyframes ccbg{0%{background:#fff}6%{background:#fff}10%,84%{background:rgba(32,14,52,.72)}100%{background:rgba(32,14,52,0)}}
+.ccx.run{visibility:visible;animation:ccbg 1.3s linear forwards}
+@keyframes ccbg{0%{background:rgba(255,255,255,.7)}8%,80%{background:rgba(32,14,52,.72)}100%{background:rgba(32,14,52,0)}}
 .ccr{position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;opacity:0;
  background:repeating-conic-gradient(#b98cff 0 10deg,#5b2a8c 10deg 20deg,#ff8fb8 20deg 30deg,#5b2a8c 30deg 40deg,#8fd3ff 40deg 50deg,#5b2a8c 50deg 60deg,#ffd23f 60deg 70deg,#5b2a8c 70deg 80deg)}
-.ccx.run .ccr{animation:ccspin 2.2s linear forwards}
-@keyframes ccspin{0%{opacity:0;transform:rotate(0)}10%{opacity:.55}84%{opacity:.55}100%{opacity:0;transform:rotate(80deg)}}
+.ccx.run .ccr{animation:ccspin 1.3s linear forwards}
+@keyframes ccspin{0%{opacity:0;transform:rotate(0)}12%{opacity:.25}80%{opacity:.25}100%{opacity:0;transform:rotate(15deg)}}
 .ccp{position:relative;width:min(56%,280px);aspect-ratio:1/1;border:6px solid #1b1422;background:#fff;box-shadow:10px 10px 0 #1b1422,0 0 0 12px #ffd23f,10px 10px 0 12px #1b1422;transform:scale(0)}
 .ccp img{width:100%;height:100%;object-fit:cover;display:block}
-.ccx.run .ccp{animation:ccpop 2.2s linear forwards}
+.ccx.run .ccp{animation:ccpop 1.3s linear forwards}
 @keyframes ccpop{0%{transform:scale(0) rotate(30deg);opacity:1}8%{transform:scale(1.15) rotate(2deg)}12%{transform:scale(.96) rotate(6deg)}18%,80%{transform:scale(1) rotate(5deg);opacity:1}100%{transform:scale(.2) rotate(-40deg);opacity:0}}
 .ccw{position:relative;display:flex;gap:2px;font:700 clamp(40px,13vw,72px)/1 DotKR,monospace;margin-top:14px}
 .ccw.l2{margin-top:-4px}
 .ccw b{display:block;transform:translateY(-120vh);text-shadow:4px 0 #1b1422,-4px 0 #1b1422,0 4px #1b1422,0 -4px #1b1422,6px 7px #1b1422}
-.ccx.run .ccw b{animation:ccdrop 2.2s steps(1) forwards,cchop .32s steps(2) infinite;animation-delay:calc(var(--i)*55ms),calc(.5s + var(--i)*40ms)}
+.ccx.run .ccw b{animation:ccdrop 1.3s steps(1) forwards;animation-delay:calc(var(--i)*25ms)}
 @keyframes ccdrop{0%{transform:translateY(-120vh)}3%{transform:translateY(-40vh)}6%{transform:translateY(8px)}9%,82%{transform:translateY(0)}100%{transform:translateY(0);opacity:0}}
 @keyframes cchop{0%{translate:0 0}50%{translate:0 -6px}}
 .ccx small{position:relative;font:700 22px DotKR,monospace;color:#fff;text-shadow:3px 0 #1b1422,-3px 0 #1b1422,0 3px #1b1422,0 -3px #1b1422;margin-top:6px}
 .ccx i{position:absolute;left:50%;top:44%;width:22px;height:22px;background:var(--c);box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.45),0 0 0 3px #1b1422;opacity:0}
-.ccx.run i{animation:ccfly 1.4s cubic-bezier(.1,.7,.3,1) forwards;animation-delay:.18s}
+.ccx.run i{animation:ccfly .9s cubic-bezier(.1,.7,.3,1) forwards;animation-delay:.18s}
 @keyframes ccfly{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1.2)}}
 @media(prefers-reduced-motion:reduce){.ccx.run .ccr,.ccx.run .ccp,.ccx.run .ccw b,.ccx.run i{animation-duration:.01s;animation-fill-mode:both;transform:none}}
 </style>
@@ -802,16 +802,16 @@ const sfx={
 (()=>{const C=['#c9a2ff','#ff8fb8','#8fd3ff','#ffd23f'];let i=0;
  const fill=(el,w)=>{el.innerHTML=[...w].map(ch=>`<b style="--i:${i};color:${C[i++%4]}">${ch}</b>`).join('')};
  fill($('ccw1'),'COMIS');fill($('ccw2'),'COMBO!');
- const x=$('ccx');for(let k=0;k<16;k++){const e=document.createElement('i'),a=k/16*Math.PI*2+Math.random()*.3,d=38+Math.random()*30;
+ const x=$('ccx');for(let k=0;k<8;k++){const e=document.createElement('i'),a=k/8*Math.PI*2+Math.random()*.3,d=38+Math.random()*30;
   e.style.cssText=`--c:${C[k%4]};--x:${Math.cos(a)*d}vmin;--y:${Math.sin(a)*d}vmin;--r:${(Math.random()*2-1)*360|0}deg`;x.appendChild(e)}})();
 // 3줄 컷: 노란 빛 웃는 얼굴과 흙더미 비명을 번갈아
 let tripN=0;const tripImg=()=>(tripN++%2?'rubble':'manga');
 function comisIn(sub){const x=$('ccx');$('ccS').textContent=sub||'';x.classList.remove('run');void x.offsetWidth;x.classList.add('run');
- jolt(24,1000);
+ jolt(12,450);
  if(audio.ac){const t=audio.ac.currentTime;audio.noise(t,.35,.4,900);
   [60,64,67,72,76].forEach((n,i)=>audio.tone(t+.06+i*.075,mf(n),.12,{wave:audio.pulse,vol:.13}));
-  [72,76,79,84].forEach(n=>audio.tone(t+.5,mf(n),.5,{wave:audio.pulse,vol:.07}));audio.tone(t+.5,mf(48),.5,{vol:.12})}
- clearTimeout(comisIn.t);comisIn.t=setTimeout(()=>x.classList.remove('run'),2250)}
+  [72,76,79,84].forEach(n=>audio.tone(t+.42,mf(n),.3,{wave:audio.pulse,vol:.07}));audio.tone(t+.42,mf(48),.3,{vol:.12})}
+ clearTimeout(comisIn.t);comisIn.t=setTimeout(()=>x.classList.remove('run'),1350)}
 /* ===== 테토리 만화 컷 · 마참내! ===== */
 function mangaIn(word,sub,img='manga',col='#ff5d73'){const m=$('manga');m.querySelector('img').src='tetori/'+img+'.webp';$('mgW').style.color=col;$('mgW').textContent=word;$('mgS').textContent=sub||'';m.classList.remove('run');void m.offsetWidth;m.classList.add('run');
  jolt(16,700);if(audio.ac){const t=audio.ac.currentTime;audio.noise(t,.25,.35,600);audio.tone(t,880,.12,{wave:audio.pulse,vol:.12,slide:220})}
