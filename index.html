@@ -373,6 +373,24 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 /* 노란 빛 웃는 얼굴: 기울어진 네모 컷 */
 .manga.sq .mpan img{clip-path:polygon(8% 2%,100% 0,92% 98%,0 100%)}
 .manga.sq .mpan{width:min(66%,320px)}
+
+/* 시작 카운트다운 */
+.cnt{position:absolute;inset:0;z-index:4;pointer-events:none;display:flex;align-items:center;justify-content:center;
+ font:700 clamp(90px,30vw,170px)/1 DotKR,monospace;color:#fff;opacity:0;
+ text-shadow:6px 0 #1b1422,-6px 0 #1b1422,0 6px #1b1422,0 -6px #1b1422,9px 10px #1b1422}
+.cnt.go{color:#ffd23f;font-size:clamp(70px,22vw,130px)}
+.cnt.run{animation:cntp .68s cubic-bezier(.2,1.5,.4,1) forwards}
+.cnt.go.run{animation:cntp .9s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes cntp{0%{opacity:1;transform:scale(2.2)}25%{opacity:1;transform:scale(1)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.7)}}
+/* PC(넓은 화면)에서는 짤을 작게 */
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+ .mpan,.manga.sq .mpan{width:min(40vh,300px)}
+ .ccp{width:min(44vh,330px)}
+ .pband{width:min(100%,62vh,620px)}
+ .fin img{height:min(34vh,300px)}
+ .lvs{width:min(18vh,140px)}
+ .cimg{height:45%}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
@@ -422,7 +440,7 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
  </div>
  <div class="stage" id="stage">
   <canvas id="cv"></canvas>
-  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="manga" id="manga"><div class="mpan"><img src="tetori/manga.webp" alt=""><em class="sfx" id="mgX">POW!</em><b id="mgW"></b><small id="mgS"></small></div></div><div class="ccx" id="ccx"><div class="ccr"></div><div class="ccp"><img src="tetori/imatak.webp" alt=""><em class="sfx">SLAP!</em></div><div class="ccw" id="ccw1"></div><div class="ccw l2" id="ccw2"></div><small id="ccS"></small></div><div class="plan" id="plan"><div class="pband"><img id="plI" src="tetori/plan.webp" alt="계획대로!!"><b id="plT"></b><small id="plS"></small></div></div><div class="lvs" id="lvs"><img src="tetori/smug.webp" alt=""><b id="lvsT"></b></div><div class="fin" id="fin"><div class="fsh"></div><img src="tetori/finally.webp" alt="마참내!"><b id="finW">NEW RECORD</b></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
+  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="manga" id="manga"><div class="mpan"><img src="tetori/manga.webp" alt=""><em class="sfx" id="mgX">POW!</em><b id="mgW"></b><small id="mgS"></small></div></div><div class="ccx" id="ccx"><div class="ccr"></div><div class="ccp"><img src="tetori/imatak.webp" alt=""><em class="sfx">SLAP!</em></div><div class="ccw" id="ccw1"></div><div class="ccw l2" id="ccw2"></div><small id="ccS"></small></div><div class="plan" id="plan"><div class="pband"><img id="plI" src="tetori/plan.webp" alt="계획대로!!"><b id="plT"></b><small id="plS"></small></div></div><div class="lvs" id="lvs"><img src="tetori/smug.webp" alt=""><b id="lvsT"></b></div><div class="cnt" id="cnt"></div><div class="fin" id="fin"><div class="fsh"></div><img src="tetori/finally.webp" alt="마참내!"><b id="finW">NEW RECORD</b></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
   <div class="over" id="over">
    <h2 id="oTitle">READY?</h2>
    <p id="oText">가로 한 줄을 다 메우면 사라져요</p>
@@ -744,7 +762,15 @@ function toMain0(){clearBoard();bbShow(false);cur=null;hold=null;queue=[];bag=[]
  state='ready';ghosts.forEach(g=>g.visible=false);previews();ui();$('set').hidden=true;showMain()}
 function clearBoard(){debris.forEach(o=>o.parent&&o.parent.remove(o));bbClear();debris.length=0;clearTimeout(overTimer);if(grid)grid.forEach(r=>r.forEach(c=>c&&root.remove(c.o)));curObjs.forEach(o=>root.remove(o));curObjs=[];
  grid=Array.from({length:H},()=>Array(W).fill(null))}
-function start(){$('menu').hidden=true;audio.init();clearBoard();bag=[];queue=[];hold=null;score=0;lines=0;level=startLv;clearing=null;won=false;garb=0;bestAtStart=Math.max(prof.best||0,best||0);if(mode==='mis')makeGarbage();state='play';playMs=0;combo=-1;stackH=0;overT=0;danger=0;orbit.dur=0;camFx.dur=0;overlay('');bbShow(mode==='blast');ui();if(mode==='blast')bbStart();else spawn();audio.restart();react('happy','가자!',1300);setTimeout(()=>{if(state==='play'&&playMs<2000)bandIn('evil','GO!','',1200,true)},150)}
+function start(){$('menu').hidden=true;audio.init();clearBoard();bag=[];queue=[];hold=null;score=0;lines=0;level=startLv;clearing=null;won=false;garb=0;bestAtStart=Math.max(prof.best||0,best||0);if(mode==='mis')makeGarbage();state='count';playMs=0;combo=-1;stackH=0;overT=0;danger=0;orbit.dur=0;camFx.dur=0;overlay('');bbShow(mode==='blast');ui();if(mode==='blast')bbStart();else spawn();audio.restart();countdown()}
+// 시작 카운트다운 3 · 2 · 1 · GO!
+let cntTok=0;
+function countdown(){const tok=++cntTok,el=$('cnt');let n=3;
+ const show=(t,go)=>{el.textContent=t;el.classList.toggle('go',!!go);el.classList.remove('run');void el.offsetWidth;el.classList.add('run');
+  if(audio.ac){const tt=audio.ac.currentTime;audio.tone(tt,mf(go?84:72),go?.35:.14,{wave:audio.pulse,vol:.12})}};
+ show(n);const step=()=>{if(tok!==cntTok||state!=='count')return;n--;
+  if(n>0){show(n);setTimeout(step,700)}else{show('GO!',1);state='play';react('happy','가자!',1300)}};
+ setTimeout(step,700)}
 // 꽉 차면 폭발: 모든 블록이 사방으로 튀어 나감
 const debris=[];let overTimer=0;
 function end(){state='over';ghosts.forEach(g=>g.visible=false);ui();
@@ -1251,7 +1277,7 @@ function runIntro(){
   if(phase==='boom'||phase==='leaving')return;
   sfx.rot();phase='leaving';wipe(()=>{alive=false;ro3.disconnect();setGlow(0);box.hidden=true;R2.dispose();try{R2.forceContextLoss()}catch(e){}})});
 }
-['manga','ccx','plan','lvs','fin','cut','boom','msg'].forEach(id=>document.querySelector('.app').appendChild($(id)));i18nScan(document.body);i18nApply();document.querySelector('.app').appendChild($('over'));document.querySelector('.app').appendChild($('set'));clearBoard();ui();layout();applyKeys();showMain();runIntro();pedestal();requestAnimationFrame(loop);
+['manga','ccx','plan','lvs','cnt','fin','cut','boom','msg'].forEach(id=>document.querySelector('.app').appendChild($(id)));i18nScan(document.body);i18nApply();document.querySelector('.app').appendChild($('over'));document.querySelector('.app').appendChild($('set'));clearBoard();ui();layout();applyKeys();showMain();runIntro();pedestal();requestAnimationFrame(loop);
 }
 }
 </script>
