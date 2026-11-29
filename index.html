@@ -224,6 +224,30 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 .tl{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 13px!important;font:700 15px DotKR,monospace;color:var(--ink);--face:#e8e4ef;cursor:pointer}
 .tl small{font:400 11px DotKR,monospace;color:#5b4f63}.tl.sel{--face:var(--y)}.tl.lock{--face:#9d95a8;cursor:default;opacity:.75}
 .set .gsec{border-top-color:#3d3150;max-width:330px}.set .gsec small{color:#cfc6dc}
+.manga,.fin{position:absolute;inset:0;z-index:4;pointer-events:none;visibility:hidden;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.manga.run,.fin.run{visibility:visible}
+.manga.run{background:rgba(255,255,255,.0);animation:mbg 1.5s linear forwards}
+@keyframes mbg{0%{background:rgba(255,255,255,0)}8%{background:rgba(255,255,255,.85)}12%,80%{background:rgba(14,9,20,.55)}100%{background:rgba(14,9,20,0)}}
+.mpan{position:relative;width:min(94%,560px);aspect-ratio:3/2;background:#fff;border:6px solid #1b1422;box-shadow:10px 10px 0 #1b1422;transform:rotate(-4deg) scale(0)}
+.mpan img{width:100%;height:100%;object-fit:cover;display:block}
+.mpan b{position:absolute;right:-6px;bottom:-24px;font:700 clamp(34px,11vw,60px)/1 DotKR,monospace;color:#ff5d73;transform:rotate(-8deg);
+ text-shadow:4px 0 #1b1422,-4px 0 #1b1422,0 4px #1b1422,0 -4px #1b1422,6px 6px #1b1422}
+.mpan small{position:absolute;left:10px;top:-18px;font:700 22px DotKR,monospace;color:#fff;text-shadow:3px 0 #1b1422,-3px 0 #1b1422,0 3px #1b1422,0 -3px #1b1422}
+.manga.run .mpan{animation:mslam 1.5s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes mslam{0%{transform:rotate(-14deg) scale(2.4);opacity:0}12%{transform:rotate(-4deg) scale(.96);opacity:1}18%{transform:rotate(-3deg) scale(1.02) translate(6px,-4px)}24%{transform:rotate(-4deg) scale(1) translate(-4px,3px)}80%{transform:rotate(-4deg) scale(1.03);opacity:1}100%{transform:rotate(6deg) scale(.6) translateY(60%);opacity:0}}
+.fin.run{animation:fbg 1.9s linear forwards}
+@keyframes fbg{0%{background:rgba(14,9,20,0)}10%,82%{background:rgba(14,9,20,.6)}100%{background:rgba(14,9,20,0)}}
+.fin .fsh{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(rgba(255,210,63,.35) 0 10deg,transparent 10deg 20deg);opacity:0}
+.fin.run .fsh{animation:fsh 1.9s linear forwards}
+@keyframes fsh{0%{opacity:0;transform:rotate(0)}15%,80%{opacity:1}100%{opacity:0;transform:rotate(60deg)}}
+.fin img{position:relative;height:min(62vh,520px);max-width:92%;object-fit:contain;filter:drop-shadow(6px 8px 0 rgba(27,20,34,.6));transform:scale(0)}
+.fin.run img{animation:fpop 1.9s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes fpop{0%{transform:scale(0) rotate(-20deg)}16%{transform:scale(1.08) rotate(3deg)}24%{transform:scale(1) rotate(0)}40%{transform:translateY(-4%)}55%{transform:translateY(0)}82%{transform:scale(1);opacity:1}100%{transform:scale(1.3) translateY(-10%);opacity:0}}
+.fin b{position:absolute;top:12%;left:0;right:0;text-align:center;font:700 clamp(30px,9vw,48px)/1 DotKR,monospace;color:#ffd23f;opacity:0;
+ text-shadow:4px 0 #1b1422,-4px 0 #1b1422,0 4px #1b1422,0 -4px #1b1422,6px 6px #1b1422}
+.fin.run b{animation:fword 1.9s ease forwards}
+@keyframes fword{0%,12%{opacity:0;transform:translateY(-30px)}22%,82%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.manga.run .mpan,.fin.run img{animation-duration:.01s;animation-fill-mode:both;transform:none}}
 /* 하단 조작부 */
 .pad{display:none;width:100%;max-width:520px;margin:0 auto;align-items:center;justify-content:space-between;gap:8px;--c:clamp(44px,12.5vw,60px);--a:clamp(50px,15vw,68px)}
 .dpad{display:grid;grid-template-columns:repeat(3,var(--c));grid-template-rows:repeat(3,var(--c));flex:none}
@@ -288,7 +312,7 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
  </div>
  <div class="stage" id="stage">
   <canvas id="cv"></canvas>
-  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
+  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="manga" id="manga"><div class="mpan"><img src="tetori/manga.webp" alt=""><b id="mgW">TETRIS!</b><small id="mgS"></small></div></div><div class="fin" id="fin"><div class="fsh"></div><img src="tetori/finally.webp" alt="마참내!"><b id="finW">NEW RECORD</b></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
   <div class="over" id="over">
    <h2 id="oTitle">READY?</h2>
    <p id="oText">가로 한 줄을 다 메우면 사라져요</p>
@@ -499,7 +523,7 @@ function lock(isHard){
  else if(combo>=1){shake=.5+.1*Math.min(combo,5);shakeAmp=.5;shakeX=1;jolt(6+2*Math.min(combo,5),400)}
  if(big)react('surprise',n===4?'대박!':'우와!!',2200);else if(combo>=1)react('surprise','최고야!',1600);else react('happy','나이스!',1200);
  const words=['','','DOUBLE!','TRIPLE!','TETRIS!'][n],cw=combo>=1?`COMBO x${combo+1}`:'';
- if(big)cutIn('surprise',words,cw,n===4?'#ff5d73':'#ffd23f');else if(cw)flash(cw,1000);
+ if(n>=3)mangaIn(words,cw);else if(big)cutIn('surprise',words,cw,'#ffd23f');else if(cw)flash(cw,1000);
 }
 function finishClear(){
  const n=clearing.rows.length;clearing.rows.forEach(r=>grid[r].forEach(c=>root.remove(c.o)));
@@ -544,15 +568,15 @@ function makeGarbage(){const rows=6+(Math.random()*5|0),ks='IOTSZJL';
  calcStack()}
 function countGarb(){garb=0;grid.forEach(r=>r.forEach(c=>{if(c&&c.g)garb++}))}
 function missionClear(){state='over';won=true;prof.misBest=prof.misBest?Math.min(prof.misBest,playMs|0):playMs|0;cur=null;ghosts.forEach(g=>g.visible=false);score+=3000;ui();
- cutIn('surprise','CLEAR!','MISSION','#7ee081');sfx.level();react('surprise','최고야!',99999);
+ finallyIn('MISSION CLEAR');sfx.level();react('surprise','최고야!',99999);
  clearTimeout(overTimer);overTimer=setTimeout(()=>{const g=gainXp();const s2=Math.floor(playMs/1000);
   overlay('MISSION CLEAR',`시간 ${String(s2/60|0).padStart(2,'0')}:${String(s2%60).padStart(2,'0')} · 점수 ${score.toLocaleString()}\n경험치 +${g.xp}`+(g.up?`\n플레이어 레벨 업! Lv ${prof.lv}`:''),[['다시 시작',start],['메인으로',toMain]]);
-  if(g.up){flash('LEVEL UP!',1600)}},1500)}
+  if(g.up){flash('LEVEL UP!',1600)}},2000)}
 /* ===== 플레이어 레벨 ===== */
 const prof={lv:1,xp:0,best:0,start:1};try{Object.assign(prof,JSON.parse(localStorage.getItem('lpt3-prof')||'{}'))}catch(e){}
 // 랭킹이 생기기 전 기록도 스탠다드 최고 점수로 옮김 (한 번만)
 if(!prof.mig1){prof.stdBest=Math.max(prof.stdBest||0,prof.best||0,best||0);prof.mig1=1;try{localStorage.setItem('lpt3-prof',JSON.stringify(prof))}catch(e){}}
-const startLv=1;let mode='std',garb=0,won=false;
+const startLv=1;let mode='std',garb=0,won=false,bestAtStart=0;
 const need=lv=>Math.round(100*Math.pow(lv,1.4));
 function saveProf(){try{localStorage.setItem('lpt3-prof',JSON.stringify(prof))}catch(e){}if(typeof cloudSave==='function')cloudSave()}
 function gainXp(){const xp=Math.max(5,Math.round(score/20+lines*6+playMs/10000));prof.xp+=xp;let up=false;
@@ -592,7 +616,7 @@ function toMain0(){clearBoard();cur=null;hold=null;queue=[];bag=[];score=0;lines
  state='ready';ghosts.forEach(g=>g.visible=false);previews();ui();$('set').hidden=true;showMain()}
 function clearBoard(){debris.forEach(o=>root.remove(o));debris.length=0;clearTimeout(overTimer);if(grid)grid.forEach(r=>r.forEach(c=>c&&root.remove(c.o)));curObjs.forEach(o=>root.remove(o));curObjs=[];
  grid=Array.from({length:H},()=>Array(W).fill(null))}
-function start(){$('menu').hidden=true;audio.init();clearBoard();bag=[];queue=[];hold=null;score=0;lines=0;level=startLv;clearing=null;won=false;garb=0;if(mode==='mis')makeGarbage();state='play';playMs=0;combo=-1;stackH=0;overT=0;danger=0;orbit.dur=0;camFx.dur=0;overlay('');ui();spawn();audio.restart();react('happy','가자!',1300)}
+function start(){$('menu').hidden=true;audio.init();clearBoard();bag=[];queue=[];hold=null;score=0;lines=0;level=startLv;clearing=null;won=false;garb=0;bestAtStart=Math.max(prof.best||0,best||0);if(mode==='mis')makeGarbage();state='play';playMs=0;combo=-1;stackH=0;overT=0;danger=0;orbit.dur=0;camFx.dur=0;overlay('');ui();spawn();audio.restart();react('happy','가자!',1300)}
 // 꽉 차면 폭발: 모든 블록이 사방으로 튀어 나감
 const debris=[];let overTimer=0;
 function end(){state='over';ghosts.forEach(g=>g.visible=false);ui();
@@ -604,11 +628,11 @@ function end(){state='over';ghosts.forEach(g=>g.visible=false);ui();
  // 화면: 하얀 섬광 + 크게 흔들림 + 순간 확대
  const b=$('boom');b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
  shake=2.2;shakeAmp=1.3;shakeX=1;camFx={t:0,dur:900,Z:.18,fy:0};jolt(18,1100);
- sfx.boom();react('cry','끝났어…',99999);setTimeout(()=>{if(state==='over')cutIn('cry','GAME OVER','','#4f7bff')},350);
+ sfx.boom();react('cry','끝났어…',99999);setTimeout(()=>{if(state!=='over')return;if(score>bestAtStart&&score>0)finallyIn('NEW RECORD');else cutIn('cry','GAME OVER','','#4f7bff')},350);
  clearTimeout(overTimer);overTimer=setTimeout(()=>{if(state!=='over')return;sfx.over();
   const g=gainXp();
   overlay('GAME OVER',`점수 ${score.toLocaleString()} · ${lines}줄\n경험치 +${g.xp}`+(g.up?`\n플레이어 레벨 업! Lv ${prof.lv}`:''),[['다시 시작',start],['메인으로',toMain]]);
-  if(g.up){flash('LEVEL UP!',1600);sfx.level()}},1500);
+  if(g.up){flash('LEVEL UP!',1600);sfx.level()}},score>bestAtStart&&score>0?2300:1500);
 }
 function pause(){if(state==='play'){state='pause';overlay('PAUSE','잠시 쉬는 중',[['계속',pause],['설정',openSet],['메인으로',toMain]])}else if(state==='pause'){state='play';$('set').hidden=true;overlay('');audio.init()}}
 $('bPause').onclick=pause;$('bRetry').onclick=()=>{$('bRetry').blur();start()};
@@ -699,6 +723,13 @@ const sfx={
  over(){const t=now();[72,67,64,60,55,48].forEach((p,i)=>audio.tone(t+i*.14,mf(p),.18,{vol:.12}))}
 };
 
+/* ===== 테토리 만화 컷 · 마참내! ===== */
+function mangaIn(word,sub){const m=$('manga');$('mgW').textContent=word;$('mgS').textContent=sub||'';m.classList.remove('run');void m.offsetWidth;m.classList.add('run');
+ jolt(16,700);if(audio.ac){const t=audio.ac.currentTime;audio.noise(t,.25,.35,600);audio.tone(t,880,.12,{wave:audio.pulse,vol:.12,slide:220})}
+ clearTimeout(mangaIn.t);mangaIn.t=setTimeout(()=>m.classList.remove('run'),1550)}
+function finallyIn(word){const f=$('fin');$('finW').textContent=word;f.classList.remove('run');void f.offsetWidth;f.classList.add('run');jolt(10,500);
+ if(audio.ac){const t=audio.ac.currentTime;[72,76,79,84,88,91].forEach((n,i)=>audio.tone(t+i*.07,mf(n),.16,{wave:audio.pulse,vol:.12}))}
+ clearTimeout(finallyIn.t);finallyIn.t=setTimeout(()=>f.classList.remove('run'),1950)}
 /* ===== 테토리 컷인 ===== */
 function cutIn(m,word,sub,color){const c=$('cut');$('cImg').src='tetori/'+m+'.webp';$('cWord').textContent=word;$('cSub').textContent=sub||'';
  c.style.setProperty('--cc',color);c.classList.remove('run');void c.offsetWidth;c.classList.add('run');
@@ -977,7 +1008,7 @@ function runIntro(){
   if(phase==='boom'||phase==='leaving')return;
   sfx.rot();phase='leaving';wipe(()=>{alive=false;ro3.disconnect();setGlow(0);box.hidden=true;R2.dispose();try{R2.forceContextLoss()}catch(e){}})});
 }
-['cut','boom','msg'].forEach(id=>document.querySelector('.app').appendChild($(id)));document.querySelector('.app').appendChild($('over'));document.querySelector('.app').appendChild($('set'));clearBoard();ui();layout();applyKeys();showMain();runIntro();pedestal();requestAnimationFrame(loop);
+['manga','fin','cut','boom','msg'].forEach(id=>document.querySelector('.app').appendChild($(id)));document.querySelector('.app').appendChild($('over'));document.querySelector('.app').appendChild($('set'));clearBoard();ui();layout();applyKeys();showMain();runIntro();pedestal();requestAnimationFrame(loop);
 }
 }
 </script>
