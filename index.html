@@ -409,13 +409,15 @@ geo.center();
 const edgeGeo=new T.EdgesGeometry(geo,10);
 const hullMat=new T.MeshBasicMaterial({color:INK,side:T.BackSide});
 const lineMat=new T.LineBasicMaterial({color:INK});
-const mats={},capMats={};for(const k in P){mats[k]=new T.MeshPhongMaterial({color:P[k].c,flatShading:true,shininess:40,specular:0x333333});capMats[k]=new T.MeshPhongMaterial({color:P[k].c,flatShading:true,shininess:40,specular:0x333333})}
+const decalGeo=new T.PlaneGeometry(.9,.9),decalMats={};
+const mats={},capMats={};for(const k in P){mats[k]=new T.MeshPhongMaterial({color:P[k].c,flatShading:true,shininess:40,specular:0x333333});capMats[k]=new T.MeshPhongMaterial({color:P[k].c,flatShading:true,shininess:40,specular:0x333333});decalMats[k]=new T.MeshBasicMaterial({color:0xffffff,visible:false})}
 const ghostMat={},ghostLine={};
 for(const k in P){ghostMat[k]=new T.MeshBasicMaterial({color:P[k].c,transparent:true,opacity:.16,depthWrite:false});ghostLine[k]=new T.LineBasicMaterial({color:P[k].c,transparent:true,opacity:.85})}
 
 function makeCell(t){
  const g=new T.Group(),h=new T.Mesh(geo,hullMat);h.scale.set(1.12,1.12,1.16);
- g.add(h,new T.Mesh(geo,[capMats[t],mats[t]]),new T.LineSegments(edgeGeo,lineMat));
+ const dc=new T.Mesh(decalGeo,decalMats[t]);dc.position.z=.346;
+ g.add(h,new T.Mesh(geo,[capMats[t],mats[t]]),new T.LineSegments(edgeGeo,lineMat),dc);
  g.userData={t,tx:0,ty:0};return g;
 }
 const wx=x=>x-4.5,wy=y=>9.5-y;
@@ -957,11 +959,10 @@ if(canG)$('mRank').hidden=false;
 {const pl=document.querySelector('.rtop .pill');pl.setAttribute('role','button');pl.setAttribute('aria-label','랭킹 보기');pl.onclick=()=>canG?$('mRank').onclick():(audio.init(),sfx.move(),showRec())}
 /* ===== 블록 이미지: 사용자가 고른 사진을 모든 블록 앞면에 ===== */
 function setBlockImage(url){$('imgPv').style.backgroundImage=url?`url("${url}")`:'';
- if(!url){for(const k in P){capMats[k].map=null;capMats[k].color.setHex(P[k].c);capMats[k].needsUpdate=true}return}
+ if(!url){for(const k in P){decalMats[k].map=null;decalMats[k].visible=false;decalMats[k].needsUpdate=true}return}
+ // 블록 앞면 전체를 덮는 얇은 판에 사진을 꽉 채움 (블록 색은 살짝만 입힘)
  const img=new Image();img.onload=()=>{const tx=new T.Texture(img);tx.needsUpdate=true;
-  // 앞면 UV는 블록 크기(-0.47~0.47) 기준이라 0~1로 맞춤
-  tx.repeat.set(1/.94,1/.94);tx.offset.set(.5,.5);tx.wrapS=tx.wrapT=T.ClampToEdgeWrapping;
-  for(const k in P){capMats[k].map=tx;capMats[k].color.setHex(P[k].c).lerp(new T.Color(0xffffff),.6);capMats[k].needsUpdate=true}};img.src=url}
+  for(const k in P){const m=decalMats[k];m.map=tx;m.color.setHex(P[k].c).lerp(new T.Color(0xffffff),.72);m.visible=true;m.needsUpdate=true}};img.src=url}
 $('imgPick').onclick=()=>{audio.init();sfx.move();$('imgIn').click()};
 $('imgClr').onclick=()=>{sfx.move();try{localStorage.removeItem('lpt3-img')}catch(e){}setBlockImage('')};
 $('imgIn').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
