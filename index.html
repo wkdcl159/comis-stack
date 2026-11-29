@@ -363,7 +363,7 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 .pband b.big{bottom:4%;font-size:clamp(34px,11vw,58px);color:#ff8fb8;transform:rotate(-3deg)}
 .lvs{position:absolute;z-index:4;right:4%;top:11%;width:min(34%,170px);pointer-events:none;visibility:hidden}
 .lvs.run{visibility:visible;animation:lvpop 1.6s linear forwards}
-.lvs img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 40%;clip-path:circle(48%);
+.lvs img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 40%;clip-path:polygon(6% 3%,100% 0,94% 97%,0 100%);
  filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 3px #fff) drop-shadow(0 -3px #fff) drop-shadow(4px 5px #1b1422)}
 .lvs b{position:absolute;left:-10%;right:-10%;bottom:-6%;text-align:center;font:700 clamp(18px,5.6vw,28px)/1 DotKR,monospace;color:#ffd23f;transform:rotate(-6deg);
  text-shadow:3px 0 #1b1422,-3px 0 #1b1422,0 3px #1b1422,0 -3px #1b1422,4px 4px #1b1422}
@@ -391,6 +391,14 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
  .lvs{width:min(18vh,140px)}
  .cimg{height:45%}
 }
+
+.lvs{transform-origin:70% 30%}
+.lvi{display:block;filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 3px #fff) drop-shadow(0 -3px #fff) drop-shadow(5px 6px #1b1422)}
+.lvs .lvu{position:absolute;left:-14%;top:-10%;z-index:2;font:700 clamp(16px,5vw,24px)/1 DotKR,monospace;font-style:normal;color:#1b1422;background:#ffd23f;padding:4px 6px 5px;
+ box-shadow:0 0 0 3px #1b1422,4px 4px 0 3px #1b1422;transform:rotate(-12deg);animation:none}
+.lvs.run .lvu{animation:lvtag .5s steps(2) infinite}
+@keyframes lvtag{0%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(-9deg) scale(1.08)}}
+.lvs b{color:#ff8fb8;font-size:clamp(22px,7vw,34px);bottom:-10%;right:0;left:auto;transform:rotate(-8deg)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
@@ -440,7 +448,7 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
  </div>
  <div class="stage" id="stage">
   <canvas id="cv"></canvas>
-  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="manga" id="manga"><div class="mpan"><img src="tetori/manga.webp" alt=""><em class="sfx" id="mgX">POW!</em><b id="mgW"></b><small id="mgS"></small></div></div><div class="ccx" id="ccx"><div class="ccr"></div><div class="ccp"><img src="tetori/imatak.webp" alt=""><em class="sfx">SLAP!</em></div><div class="ccw" id="ccw1"></div><div class="ccw l2" id="ccw2"></div><small id="ccS"></small></div><div class="plan" id="plan"><div class="pband"><img id="plI" src="tetori/plan.webp" alt="계획대로!!"><b id="plT"></b><small id="plS"></small></div></div><div class="lvs" id="lvs"><img src="tetori/smug.webp" alt=""><b id="lvsT"></b></div><div class="cnt" id="cnt"></div><div class="fin" id="fin"><div class="fsh"></div><img src="tetori/finally.webp" alt="마참내!"><b id="finW">NEW RECORD</b></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
+  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="manga" id="manga"><div class="mpan"><img src="tetori/manga.webp" alt=""><em class="sfx" id="mgX">POW!</em><b id="mgW"></b><small id="mgS"></small></div></div><div class="ccx" id="ccx"><div class="ccr"></div><div class="ccp"><img src="tetori/imatak.webp" alt=""><em class="sfx">SLAP!</em></div><div class="ccw" id="ccw1"></div><div class="ccw l2" id="ccw2"></div><small id="ccS"></small></div><div class="plan" id="plan"><div class="pband"><img id="plI" src="tetori/plan.webp" alt="계획대로!!"><b id="plT"></b><small id="plS"></small></div></div><div class="lvs" id="lvs"><i class="lvi"><img src="tetori/smug.webp" alt=""></i><em class="lvu">LEVEL UP!</em><b id="lvsT"></b></div><div class="cnt" id="cnt"></div><div class="fin" id="fin"><div class="fsh"></div><img src="tetori/finally.webp" alt="마참내!"><b id="finW">NEW RECORD</b></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
   <div class="over" id="over">
    <h2 id="oTitle">READY?</h2>
    <p id="oText">가로 한 줄을 다 메우면 사라져요</p>
@@ -896,7 +904,7 @@ function planIn(sub){planAt=performance.now();
  if(audio.ac){const t=audio.ac.currentTime;[55,58,62,67].forEach((n,i)=>audio.tone(t+i*.09,mf(n),.2,{wave:audio.pulse,vol:.1}));audio.tone(t+.36,mf(43),.4,{vol:.12})}}
 // 2줄: 볼 감싸고 방긋 / 시작: 음흉하게 / 레벨 업: 뿌듯한 얼굴 스티커
 function doubleIn(sub){bandIn('cute','DOUBLE!',sub,1100,true);if(audio.ac){const t=audio.ac.currentTime;[76,79,84].forEach((n,i)=>audio.tone(t+i*.06,mf(n),.14,{wave:audio.pulse,vol:.1}))}}
-function lvIn(lv){const e=$('lvs');$('lvsT').textContent='LEVEL '+lv;e.classList.remove('run');void e.offsetWidth;e.classList.add('run');clearTimeout(lvIn.t);lvIn.t=setTimeout(()=>e.classList.remove('run'),1650)}
+function lvIn(lv){const e=$('lvs');$('lvsT').textContent='Lv '+lv;e.classList.remove('run');void e.offsetWidth;e.classList.add('run');clearTimeout(lvIn.t);lvIn.t=setTimeout(()=>e.classList.remove('run'),1650)}
 // 3줄 컷: 노란 빛 웃는 얼굴과 흙더미 비명을 번갈아
 let tripN=0;const tripImg=()=>(tripN++%2?'rubble':'manga');
 function comisIn(sub){const x=$('ccx');$('ccS').textContent=sub||'';x.classList.remove('run');void x.offsetWidth;x.classList.add('run');
