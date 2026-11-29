@@ -275,6 +275,10 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
  .lbot{grid-column:2;grid-row:3;align-self:start;zoom:1.35;padding-bottom:6vh}
  .modal .mpanel{zoom:1.25}
 }
+.imgrow{display:flex;align-items:center;gap:10px;width:100%;justify-content:center}
+.imgpv{flex:none;width:46px;height:46px;background:#241b2c center/cover no-repeat;box-shadow:0 0 0 3px #1b1422,inset 0 0 0 2px #8f86a6;image-rendering:auto}
+.imgrow .go{flex:1 1 0;font-size:15px;padding:11px 4px 16px}
+.set{overflow-y:auto;justify-content:safe center;gap:10px;padding-block:20px}
 /* 하단 조작부 */
 .pad{display:none;width:100%;max-width:520px;margin:0 auto;align-items:center;justify-content:space-between;gap:8px;--c:clamp(44px,12.5vw,60px);--a:clamp(50px,15vw,68px)}
 .dpad{display:grid;grid-template-columns:repeat(3,var(--c));grid-template-rows:repeat(3,var(--c));flex:none}
@@ -353,6 +357,7 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
      <button class="opt px" data-k="A"><svg viewBox="0 0 24 9" shape-rendering="crispEdges"><rect x="3" y="0" width="3" height="3" fill="#ff6b7f"/><rect x="0" y="3" width="9" height="3" fill="#e8e4ef"/><rect x="3" y="6" width="3" height="3" fill="#e8e4ef"/><rect x="14" y="1" width="8" height="7" fill="#7ee081"/></svg>왼손 ▲<br>바로 내리기</button>
      <button class="opt px" data-k="B"><svg viewBox="0 0 24 9" shape-rendering="crispEdges"><rect x="0" y="5" width="10" height="3" fill="#e8e4ef"/><rect x="14" y="1" width="8" height="7" fill="#7ee081"/><rect x="16" y="3" width="4" height="3" fill="#ff6b7f"/></svg>오른손 가운데<br>바로 내리기</button>
     </div></div>
+   <div class="srow"><b>블록 이미지</b><div class="imgrow"><i class="imgpv" id="imgPv"></i><button class="go px sub" id="imgPick">사진 고르기</button><button class="go px sub" id="imgClr">기본 블록</button><input type="file" id="imgIn" accept="image/*" hidden></div></div>
    <div class="srow"><b>배경음</b><div class="vol"><button class="vb px" data-v="bgm" data-d="-1" aria-label="배경음 줄이기">◀</button><i class="gauge" id="g-bgm"></i><button class="vb px" data-v="bgm" data-d="1" aria-label="배경음 키우기">▶</button></div></div>
    <div class="srow"><b>효과음</b><div class="vol"><button class="vb px" data-v="sfx" data-d="-1" aria-label="효과음 줄이기">◀</button><i class="gauge" id="g-sfx"></i><button class="vb px" data-v="sfx" data-d="1" aria-label="효과음 키우기">▶</button></div></div>
    <div class="gsec" id="gSec" hidden><small id="gState">구글 계정으로 저장하면 다른 기기에서도 이어져요</small><button class="go px sub gbtn" id="gBtn"><svg viewBox="0 0 48 48" aria-hidden="true" style="width:18px;height:18px"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span id="gBtnT">구글 로그인</span></button></div>
@@ -404,13 +409,13 @@ geo.center();
 const edgeGeo=new T.EdgesGeometry(geo,10);
 const hullMat=new T.MeshBasicMaterial({color:INK,side:T.BackSide});
 const lineMat=new T.LineBasicMaterial({color:INK});
-const mats={};for(const k in P)mats[k]=new T.MeshPhongMaterial({color:P[k].c,flatShading:true,shininess:40,specular:0x333333});
+const mats={},capMats={};for(const k in P){mats[k]=new T.MeshPhongMaterial({color:P[k].c,flatShading:true,shininess:40,specular:0x333333});capMats[k]=new T.MeshPhongMaterial({color:P[k].c,flatShading:true,shininess:40,specular:0x333333})}
 const ghostMat={},ghostLine={};
 for(const k in P){ghostMat[k]=new T.MeshBasicMaterial({color:P[k].c,transparent:true,opacity:.16,depthWrite:false});ghostLine[k]=new T.LineBasicMaterial({color:P[k].c,transparent:true,opacity:.85})}
 
 function makeCell(t){
  const g=new T.Group(),h=new T.Mesh(geo,hullMat);h.scale.set(1.12,1.12,1.16);
- g.add(h,new T.Mesh(geo,mats[t]),new T.LineSegments(edgeGeo,lineMat));
+ g.add(h,new T.Mesh(geo,[capMats[t],mats[t]]),new T.LineSegments(edgeGeo,lineMat));
  g.userData={t,tx:0,ty:0};return g;
 }
 const wx=x=>x-4.5,wy=y=>9.5-y;
@@ -950,6 +955,20 @@ document.querySelectorAll('.rtabs .opt').forEach(b=>b.onclick=()=>{rTab=b.datase
 $('mRank').onclick=()=>{audio.init();sfx.rot();$('mRankP').hidden=false;loadRank()};$('mRankX').onclick=()=>{$('mRankP').hidden=true};
 if(canG)$('mRank').hidden=false;
 {const pl=document.querySelector('.rtop .pill');pl.setAttribute('role','button');pl.setAttribute('aria-label','랭킹 보기');pl.onclick=()=>canG?$('mRank').onclick():(audio.init(),sfx.move(),showRec())}
+/* ===== 블록 이미지: 사용자가 고른 사진을 모든 블록 앞면에 ===== */
+function setBlockImage(url){$('imgPv').style.backgroundImage=url?`url("${url}")`:'';
+ if(!url){for(const k in P){capMats[k].map=null;capMats[k].color.setHex(P[k].c);capMats[k].needsUpdate=true}return}
+ const img=new Image();img.onload=()=>{const tx=new T.Texture(img);tx.needsUpdate=true;
+  // 앞면 UV는 블록 크기(-0.47~0.47) 기준이라 0~1로 맞춤
+  tx.repeat.set(1/.94,1/.94);tx.offset.set(.5,.5);tx.wrapS=tx.wrapT=T.ClampToEdgeWrapping;
+  for(const k in P){capMats[k].map=tx;capMats[k].color.setHex(P[k].c).lerp(new T.Color(0xffffff),.6);capMats[k].needsUpdate=true}};img.src=url}
+$('imgPick').onclick=()=>{audio.init();sfx.move();$('imgIn').click()};
+$('imgClr').onclick=()=>{sfx.move();try{localStorage.removeItem('lpt3-img')}catch(e){}setBlockImage('')};
+$('imgIn').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const n=256,c=document.createElement('canvas');c.width=c.height=n;
+  const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,n,n);
+  const url=c.toDataURL('image/jpeg',.85);try{localStorage.setItem('lpt3-img',url)}catch(e){}setBlockImage(url);sfx.level()};im.src=r.result};r.readAsDataURL(f)};
+try{const u=localStorage.getItem('lpt3-img');if(u)setBlockImage(u)}catch(e){}
 /* ===== 화면 전환: 3D 로우폴리 블록이 물결치듯 덮었다가 걷힘 ===== */
 let wiping=false,W3=null;
 function wipe(cb){const w=$('wipe');if(wiping){cb();return}wiping=true;
