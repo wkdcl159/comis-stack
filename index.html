@@ -318,6 +318,18 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 .ccx.run i{animation:ccfly .9s cubic-bezier(.1,.7,.3,1) forwards;animation-delay:.18s}
 @keyframes ccfly{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1.2)}}
 @media(prefers-reduced-motion:reduce){.ccx.run .ccr,.ccx.run .ccp,.ccx.run .ccw b,.ccx.run i{animation-duration:.01s;animation-fill-mode:both;transform:none}}
+
+/* ===== 계획대로!! : 연속 콤보 x3 이상 ===== */
+.plan{position:absolute;inset:0;z-index:4;pointer-events:none;visibility:hidden;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.plan.run{visibility:visible;animation:plbg 1.3s linear forwards}
+@keyframes plbg{0%{background:rgba(10,6,18,0)}10%,82%{background:rgba(10,6,18,.6)}100%{background:rgba(10,6,18,0)}}
+.pband{position:relative;width:112%;border-top:6px solid #1b1422;border-bottom:6px solid #1b1422;box-shadow:0 0 0 4px #b98cff;transform:translateX(110%) rotate(-5deg)}
+.pband img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%}
+.plan.run .pband{animation:plin 1.3s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes plin{0%{transform:translateX(110%) rotate(-5deg)}14%{transform:translateX(-2%) rotate(-5deg)}20%,82%{transform:translateX(0) rotate(-5deg)}100%{transform:translateX(-115%) rotate(-5deg)}}
+.pband b{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:700 clamp(24px,7vw,40px)/1 DotKR,monospace;color:#fff;text-shadow:3px 0 #1b1422,-3px 0 #1b1422,0 3px #1b1422,0 -3px #1b1422,4px 5px #1b1422}
+.pband small{position:absolute;left:12px;top:10px;font:700 20px DotKR,monospace;color:#ffd23f;text-shadow:3px 0 #1b1422,-3px 0 #1b1422,0 3px #1b1422,0 -3px #1b1422}
+@media(prefers-reduced-motion:reduce){.plan.run .pband{animation-duration:.01s;animation-fill-mode:both;transform:rotate(-5deg)}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
@@ -367,7 +379,7 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
  </div>
  <div class="stage" id="stage">
   <canvas id="cv"></canvas>
-  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="manga" id="manga"><div class="mpan"><img src="tetori/manga.webp" alt=""><b id="mgW"></b><small id="mgS"></small></div></div><div class="ccx" id="ccx"><div class="ccr"></div><div class="ccp"><img src="tetori/finally.webp" alt="마참내!"></div><div class="ccw" id="ccw1"></div><div class="ccw l2" id="ccw2"></div><small id="ccS"></small></div><div class="fin" id="fin"><div class="fsh"></div><img src="tetori/finally.webp" alt="마참내!"><b id="finW">NEW RECORD</b></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
+  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="manga" id="manga"><div class="mpan"><img src="tetori/manga.webp" alt=""><b id="mgW"></b><small id="mgS"></small></div></div><div class="ccx" id="ccx"><div class="ccr"></div><div class="ccp"><img src="tetori/finally.webp" alt="마참내!"></div><div class="ccw" id="ccw1"></div><div class="ccw l2" id="ccw2"></div><small id="ccS"></small></div><div class="plan" id="plan"><div class="pband"><img id="plI" src="tetori/plan.webp" alt="계획대로!!"><b id="plT"></b><small id="plS"></small></div></div><div class="fin" id="fin"><div class="fsh"></div><img src="tetori/finally.webp" alt="마참내!"><b id="finW">NEW RECORD</b></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
   <div class="over" id="over">
    <h2 id="oTitle">READY?</h2>
    <p id="oText">가로 한 줄을 다 메우면 사라져요</p>
@@ -596,7 +608,7 @@ function lock(isHard){
  else if(combo>=1){shake=.5+.1*Math.min(combo,5);shakeAmp=.5;shakeX=1;jolt(6+2*Math.min(combo,5),400)}
  if(big)react('surprise',n===4?'대박!':'우와!!',2200);else if(combo>=1)react('surprise','최고야!',1600);else react('happy','나이스!',1200);
  const words=['','','DOUBLE!','TRIPLE!',''][n],cw=combo>=1?`COMBO x${combo+1}`:'';
- if(n>=4)comisIn(cw);else if(n>=3)mangaIn(words,cw,tripImg());else if(big)cutIn('surprise',words,cw,'#ffd23f');else if(cw)flash(cw,1000);
+ if(n>=4)comisIn(cw);else if(n>=3)mangaIn(words,cw,tripImg());else if(combo>=2&&planOK())planIn(cw);else if(big)cutIn('surprise',words,cw,'#ffd23f');else if(cw)flash(cw,1000);
 }
 function finishClear(){
  const n=clearing.rows.length;clearing.rows.forEach(r=>grid[r].forEach(c=>root.remove(c.o)));
@@ -804,6 +816,14 @@ const sfx={
  fill($('ccw1'),'COMIS');fill($('ccw2'),'COMBO!');
  const x=$('ccx');for(let k=0;k<8;k++){const e=document.createElement('i'),a=k/8*Math.PI*2+Math.random()*.3,d=38+Math.random()*30;
   e.style.cssText=`--c:${C[k%4]};--x:${Math.cos(a)*d}vmin;--y:${Math.sin(a)*d}vmin;--r:${(Math.random()*2-1)*360|0}deg`;x.appendChild(e)}})();
+
+// 계획대로!! : 콤보가 x3 이상 이어질 때 (4초에 한 번까지)
+let planAt=-1e9;const planOK=()=>performance.now()-planAt>4000;
+function planIn(sub){planAt=performance.now();const p=$('plan');
+ $('plI').src=lang==='ko'?'tetori/plan.webp':'tetori/plan_clean.webp';$('plT').textContent=lang==='ko'?'':lang==='ja'?'(けいかくどおり!!)':'(Just as planned!!)';
+ $('plS').textContent=sub||'';p.classList.remove('run');void p.offsetWidth;p.classList.add('run');jolt(8,400);
+ if(audio.ac){const t=audio.ac.currentTime;[55,58,62,67].forEach((n,i)=>audio.tone(t+i*.09,mf(n),.2,{wave:audio.pulse,vol:.1}));audio.tone(t+.36,mf(43),.4,{vol:.12})}
+ clearTimeout(planIn.t);planIn.t=setTimeout(()=>p.classList.remove('run'),1350)}
 // 3줄 컷: 노란 빛 웃는 얼굴과 흙더미 비명을 번갈아
 let tripN=0;const tripImg=()=>(tripN++%2?'rubble':'manga');
 function comisIn(sub){const x=$('ccx');$('ccS').textContent=sub||'';x.classList.remove('run');void x.offsetWidth;x.classList.add('run');
@@ -1083,7 +1103,7 @@ function bbDrop(){if(!BB||!BB.drag)return;const{i,p}=BB.drag;BB.drag=null;bbGhos
   BB.combo++;lines+=n;const gain=n*n*40+gone.size*2+(BB.combo>1?(BB.combo-1)*30*n:0);score+=gain;
   sfx.clear(Math.min(4,n),BB.combo-1);const cw=BB.combo>1?`COMBO x${BB.combo}`:'';
   camFx={t:0,dur:n>=2?1400:700,Z:n>=2?.12+.03*n:.06,fy:2};shake=Math.max(shake,.4+.2*n);shakeAmp=.35+.12*n;shakeX=1;jolt(6+4*n,500+120*n);
-  if(n>=4)comisIn(cw);else if(n>=3)mangaIn('BLAST!',cw,tripImg());else if(n===2)cutIn('surprise','DOUBLE!',cw,'#ffd23f');else{react('happy','나이스!',1200);if(cw)flash(cw,900)}}
+  if(n>=4)comisIn(cw);else if(n>=3)mangaIn('BLAST!',cw,tripImg());else if(BB.combo>=3&&planOK())planIn(cw);else if(n===2)cutIn('surprise','DOUBLE!',cw,'#ffd23f');else{react('happy','나이스!',1200);if(cw)flash(cw,900)}}
  else{BB.combo=0}
  ui();if(BB.tray.every(t=>!t))setTimeout(()=>{if(BB&&state==='play'){bbFill();bbCheckOver()}},250);else bbCheckOver()}
 cv.addEventListener('pointerup',bbDrop);cv.addEventListener('pointercancel',bbDrop);
@@ -1184,7 +1204,7 @@ function runIntro(){
   if(phase==='boom'||phase==='leaving')return;
   sfx.rot();phase='leaving';wipe(()=>{alive=false;ro3.disconnect();setGlow(0);box.hidden=true;R2.dispose();try{R2.forceContextLoss()}catch(e){}})});
 }
-['manga','ccx','fin','cut','boom','msg'].forEach(id=>document.querySelector('.app').appendChild($(id)));i18nScan(document.body);i18nApply();document.querySelector('.app').appendChild($('over'));document.querySelector('.app').appendChild($('set'));clearBoard();ui();layout();applyKeys();showMain();runIntro();pedestal();requestAnimationFrame(loop);
+['manga','ccx','plan','fin','cut','boom','msg'].forEach(id=>document.querySelector('.app').appendChild($(id)));i18nScan(document.body);i18nApply();document.querySelector('.app').appendChild($('over'));document.querySelector('.app').appendChild($('set'));clearBoard();ui();layout();applyKeys();showMain();runIntro();pedestal();requestAnimationFrame(loop);
 }
 }
 </script>
