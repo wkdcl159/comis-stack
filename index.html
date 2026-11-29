@@ -416,10 +416,11 @@ const mats={},capMats={};for(const k in P){mats[k]=new T.MeshPhongMaterial({colo
 const ghostMat={},ghostLine={};
 for(const k in P){ghostMat[k]=new T.MeshBasicMaterial({color:P[k].c,transparent:true,opacity:.16,depthWrite:false});ghostLine[k]=new T.LineBasicMaterial({color:P[k].c,transparent:true,opacity:.85})}
 
-function makeCell(t){
+function makeCell(t,dec){
  const g=new T.Group(),h=new T.Mesh(geo,hullMat);h.scale.set(1.12,1.12,1.16);
- const dc=new T.Mesh(decalGeo,decalMats[t]);dc.position.z=.346;
- g.add(h,new T.Mesh(geo,[capMats[t],mats[t]]),new T.LineSegments(edgeGeo,lineMat),dc);
+ g.add(h,new T.Mesh(geo,[capMats[t],mats[t]]),new T.LineSegments(edgeGeo,lineMat));
+ // 사진은 본게임 보드의 블록에만 (벽·미리보기·로비·인트로 제외)
+ if(dec){const dc=new T.Mesh(decalGeo,decalMats[t]);dc.position.z=.346;g.add(dc)}
  g.userData={t,tx:0,ty:0};return g;
 }
 const wx=x=>x-4.5,wy=y=>9.5-y;
@@ -539,7 +540,7 @@ function hard(){if(!active())return;const from=cellsOf(cur);let d=0;while(fits(c
 function doHold(){if(!active()||!canHold)return;const t=cur.t;curObjs.forEach(o=>root.remove(o));
  const nt=hold||take();hold=t;newPiece(nt);canHold=false;sfx.hold();previews()}
 function ghostY(){let d=0;while(fits(cur,0,d+1))d++;return d}
-function newPiece(t){cur=make(t);curObjs=cur.cells.map(()=>{const o=makeCell(t);root.add(o);return o});syncCur(true);
+function newPiece(t){cur=make(t);curObjs=cur.cells.map(()=>{const o=makeCell(t,1);root.add(o);return o});syncCur(true);
  dropT=0;lockT=0;lockMoves=0;ghosts.forEach(g=>{g.children[0].material=ghostMat[t];g.children[1].material=ghostLine[t]})}
 function spawn(){newPiece(take());canHold=true;previews();if(!fits(cur))end()}
 function lock(isHard){
@@ -599,7 +600,7 @@ function overlay(t,txt,btns=[]){$('over').hidden=!t;if(!t)return;$('oTitle').tex
 function makeGarbage(){const rows=6+(Math.random()*5|0),ks='IOTSZJL';
  for(let k=0;k<rows;k++){const y=H-1-k,top=k>=rows-2,holes=new Set();
   const nh=top?3+(Math.random()*3|0):(Math.random()<.3?2:1);while(holes.size<nh)holes.add(Math.random()*W|0);
-  for(let x=0;x<W;x++){if(holes.has(x))continue;const t=ks[Math.random()*7|0],o=makeCell(t);
+  for(let x=0;x<W;x++){if(holes.has(x))continue;const t=ks[Math.random()*7|0],o=makeCell(t,1);
    o.position.set(wx(x),wy(y),0);o.userData.tx=wx(x);o.userData.ty=wy(y);root.add(o);grid[y][x]={t,o,g:1};garb++}}
  calcStack()}
 function countGarb(){garb=0;grid.forEach(r=>r.forEach(c=>{if(c&&c.g)garb++}))}
