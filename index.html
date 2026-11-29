@@ -409,8 +409,10 @@ geo.center();
 const edgeGeo=new T.EdgesGeometry(geo,10);
 const hullMat=new T.MeshBasicMaterial({color:INK,side:T.BackSide});
 const lineMat=new T.LineBasicMaterial({color:INK});
-const decalGeo=new T.PlaneGeometry(.9,.9),decalMats={};
-const mats={},capMats={};for(const k in P){mats[k]=new T.MeshPhongMaterial({color:P[k].c,flatShading:true,shininess:40,specular:0x333333});capMats[k]=new T.MeshPhongMaterial({color:P[k].c,flatShading:true,shininess:40,specular:0x333333});decalMats[k]=new T.MeshBasicMaterial({color:0xffffff,visible:false})}
+// 크로마키처럼: 사진 한 장이 보드 뒤에 깔려 있고, 블록이 있는 자리에서만 그 부분이 보임 (월드 좌표로 UV 계산)
+const decalGeo=new T.PlaneGeometry(1,1),decalMats={},decalK={value:new T.Vector2(.1,.05)};
+const keyShader=sh=>{sh.uniforms.uK=decalK;sh.vertexShader='uniform vec2 uK;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n#ifdef USE_UV\n vec4 wpK=modelMatrix*vec4(position,1.0);\n vUv=vec2(wpK.x*uK.x+.5,wpK.y*uK.y+.5);\n#endif')};
+const mats={},capMats={};for(const k in P){mats[k]=new T.MeshPhongMaterial({color:P[k].c,flatShading:true,shininess:40,specular:0x333333});capMats[k]=new T.MeshPhongMaterial({color:P[k].c,flatShading:true,shininess:40,specular:0x333333});decalMats[k]=new T.MeshBasicMaterial({color:0xffffff,visible:false});decalMats[k].onBeforeCompile=keyShader}
 const ghostMat={},ghostLine={};
 for(const k in P){ghostMat[k]=new T.MeshBasicMaterial({color:P[k].c,transparent:true,opacity:.16,depthWrite:false});ghostLine[k]=new T.LineBasicMaterial({color:P[k].c,transparent:true,opacity:.85})}
 
@@ -960,15 +962,16 @@ if(canG)$('mRank').hidden=false;
 /* ===== 블록 이미지: 사용자가 고른 사진을 모든 블록 앞면에 ===== */
 function setBlockImage(url){$('imgPv').style.backgroundImage=url?`url("${url}")`:'';
  if(!url){for(const k in P){decalMats[k].map=null;decalMats[k].visible=false;decalMats[k].needsUpdate=true}return}
- // 블록 앞면 전체를 덮는 얇은 판에 사진을 꽉 채움 (블록 색은 살짝만 입힘)
- const img=new Image();img.onload=()=>{const tx=new T.Texture(img);tx.needsUpdate=true;
-  for(const k in P){const m=decalMats[k];m.map=tx;m.color.setHex(P[k].c).lerp(new T.Color(0xffffff),.72);m.visible=true;m.needsUpdate=true}};img.src=url}
+ const img=new Image();img.onload=()=>{const tx=new T.Texture(img);tx.needsUpdate=true;tx.wrapS=tx.wrapT=T.ClampToEdgeWrapping;
+  // 보드(가로 10 × 세로 20)를 사진이 꽉 덮도록(cover) 맞춤
+  const sc=Math.max(10/img.width,20/img.height);decalK.value.set(1/(img.width*sc),1/(img.height*sc));
+  for(const k in P){const m=decalMats[k];m.map=tx;m.color.setHex(P[k].c).lerp(new T.Color(0xffffff),.82);m.visible=true;m.needsUpdate=true}};img.src=url}
 $('imgPick').onclick=()=>{audio.init();sfx.move();$('imgIn').click()};
 $('imgClr').onclick=()=>{sfx.move();try{localStorage.removeItem('lpt3-img')}catch(e){}setBlockImage('')};
 $('imgIn').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
- const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const n=256,c=document.createElement('canvas');c.width=c.height=n;
-  const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,n,n);
-  const url=c.toDataURL('image/jpeg',.85);try{localStorage.setItem('lpt3-img',url)}catch(e){}setBlockImage(url);sfx.level()};im.src=r.result};r.readAsDataURL(f)};
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k2=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k2);c.height=Math.round(im.height*k2);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const url=c.toDataURL('image/jpeg',.82);try{localStorage.setItem('lpt3-img',url)}catch(e){}setBlockImage(url);sfx.level()};im.src=r.result};r.readAsDataURL(f)};
 try{const u=localStorage.getItem('lpt3-img');if(u)setBlockImage(u)}catch(e){}
 /* ===== 화면 전환: 3D 로우폴리 블록이 물결치듯 덮었다가 걷힘 ===== */
 let wiping=false,W3=null;
