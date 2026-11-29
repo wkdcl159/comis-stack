@@ -321,11 +321,11 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 
 /* ===== 계획대로!! : 연속 콤보 x3 이상 ===== */
 .plan{position:absolute;inset:0;z-index:4;pointer-events:none;visibility:hidden;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.plan.run{visibility:visible;animation:plbg 1.3s linear forwards}
+.plan.run{visibility:visible;animation:plbg var(--pd,1.3s) linear forwards}
 @keyframes plbg{0%{background:rgba(10,6,18,0)}10%,82%{background:rgba(10,6,18,.6)}100%{background:rgba(10,6,18,0)}}
 .pband{position:relative;width:100%;filter:drop-shadow(4px 0 #fff) drop-shadow(-4px 0 #fff) drop-shadow(0 4px #fff) drop-shadow(0 -4px #fff) drop-shadow(5px 6px #1b1422);transform:translateX(110%) rotate(-5deg)}
 .pband img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 30%;clip-path:polygon(0 14%,100% 0,100% 86%,0 100%)}
-.plan.run .pband{animation:plin 1.3s cubic-bezier(.2,.9,.3,1) forwards}
+.plan.run .pband{animation:plin var(--pd,1.3s) cubic-bezier(.2,.9,.3,1) forwards}
 @keyframes plin{0%{transform:translateX(110%) rotate(-5deg)}14%{transform:translateX(-2%) rotate(-5deg)}20%,82%{transform:translateX(0) rotate(-5deg)}100%{transform:translateX(-115%) rotate(-5deg)}}
 .pband b{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:700 clamp(16px,4.6vw,26px)/1 DotKR,monospace;color:#fff;text-shadow:3px 0 #1b1422,-3px 0 #1b1422,0 3px #1b1422,0 -3px #1b1422,4px 5px #1b1422}
 .pband small{position:absolute;left:8px;top:6px;font:700 16px DotKR,monospace;color:#ffd23f;text-shadow:3px 0 #1b1422,-3px 0 #1b1422,0 3px #1b1422,0 -3px #1b1422}
@@ -337,7 +337,7 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
  -webkit-mask:radial-gradient(circle at 50% 46%,transparent 22%,#000 48%);mask:radial-gradient(circle at 50% 46%,transparent 22%,#000 48%)}
 .plan::before{background:repeating-linear-gradient(-5deg,transparent 0 9px,rgba(255,255,255,.35) 9px 11px,transparent 11px 23px,rgba(255,255,255,.18) 23px 24px)}
 .manga.run::before,.ccx.run::before{animation:speed .12s steps(2) infinite,fxin 1.5s linear forwards}
-.plan.run::before{animation:pslide .25s linear infinite,fxin 1.3s linear forwards}
+.plan.run::before{animation:pslide .25s linear infinite,fxin var(--pd,1.3s) linear forwards}
 @keyframes speed{0%{transform:rotate(0) scale(1)}100%{transform:rotate(2deg) scale(1.04)}}
 @keyframes pslide{0%{background-position:0 0}100%{background-position:-120px 10px}}
 @keyframes fxin{0%{opacity:0}8%,80%{opacity:1}100%{opacity:0}}
@@ -359,6 +359,20 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 .manga.plain .mpan{filter:drop-shadow(5px 6px 0 rgba(27,20,34,.6))}
 .manga.plain .mpan img{clip-path:none;object-fit:contain}
 .manga.plain .mpan b{right:0;left:0;text-align:center;bottom:-10px;transform:none}
+
+.pband b.big{bottom:4%;font-size:clamp(34px,11vw,58px);color:#ff8fb8;transform:rotate(-3deg)}
+.lvs{position:absolute;z-index:4;right:4%;top:11%;width:min(34%,170px);pointer-events:none;visibility:hidden}
+.lvs.run{visibility:visible;animation:lvpop 1.6s linear forwards}
+.lvs img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 40%;clip-path:circle(48%);
+ filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 3px #fff) drop-shadow(0 -3px #fff) drop-shadow(4px 5px #1b1422)}
+.lvs b{position:absolute;left:-10%;right:-10%;bottom:-6%;text-align:center;font:700 clamp(18px,5.6vw,28px)/1 DotKR,monospace;color:#ffd23f;transform:rotate(-6deg);
+ text-shadow:3px 0 #1b1422,-3px 0 #1b1422,0 3px #1b1422,0 -3px #1b1422,4px 4px #1b1422}
+@keyframes lvpop{0%{transform:scale(0) rotate(-20deg);opacity:1}14%{transform:scale(1.08) rotate(4deg)}22%,82%{transform:scale(1) rotate(0);opacity:1}100%{transform:scale(.4) translateY(-40%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.lvs.run{animation-duration:.01s;animation-fill-mode:both}}
+
+/* 노란 빛 웃는 얼굴: 기울어진 네모 컷 */
+.manga.sq .mpan img{clip-path:polygon(8% 2%,100% 0,92% 98%,0 100%)}
+.manga.sq .mpan{width:min(66%,320px)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
@@ -408,7 +422,7 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
  </div>
  <div class="stage" id="stage">
   <canvas id="cv"></canvas>
-  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="manga" id="manga"><div class="mpan"><img src="tetori/manga.webp" alt=""><em class="sfx" id="mgX">POW!</em><b id="mgW"></b><small id="mgS"></small></div></div><div class="ccx" id="ccx"><div class="ccr"></div><div class="ccp"><img src="tetori/imatak.webp" alt=""><em class="sfx">SLAP!</em></div><div class="ccw" id="ccw1"></div><div class="ccw l2" id="ccw2"></div><small id="ccS"></small></div><div class="plan" id="plan"><div class="pband"><img id="plI" src="tetori/plan.webp" alt="계획대로!!"><b id="plT"></b><small id="plS"></small></div></div><div class="fin" id="fin"><div class="fsh"></div><img src="tetori/finally.webp" alt="마참내!"><b id="finW">NEW RECORD</b></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
+  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="manga" id="manga"><div class="mpan"><img src="tetori/manga.webp" alt=""><em class="sfx" id="mgX">POW!</em><b id="mgW"></b><small id="mgS"></small></div></div><div class="ccx" id="ccx"><div class="ccr"></div><div class="ccp"><img src="tetori/imatak.webp" alt=""><em class="sfx">SLAP!</em></div><div class="ccw" id="ccw1"></div><div class="ccw l2" id="ccw2"></div><small id="ccS"></small></div><div class="plan" id="plan"><div class="pband"><img id="plI" src="tetori/plan.webp" alt="계획대로!!"><b id="plT"></b><small id="plS"></small></div></div><div class="lvs" id="lvs"><img src="tetori/smug.webp" alt=""><b id="lvsT"></b></div><div class="fin" id="fin"><div class="fsh"></div><img src="tetori/finally.webp" alt="마참내!"><b id="finW">NEW RECORD</b></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
   <div class="over" id="over">
    <h2 id="oTitle">READY?</h2>
    <p id="oText">가로 한 줄을 다 메우면 사라져요</p>
@@ -637,14 +651,14 @@ function lock(isHard){
  else if(combo>=1){shake=.5+.1*Math.min(combo,5);shakeAmp=.5;shakeX=1;jolt(6+2*Math.min(combo,5),400)}
  if(big)react('surprise',n===4?'대박!':'우와!!',2200);else if(combo>=1)react('surprise','최고야!',1600);else react('happy','나이스!',1200);
  const words=['','','DOUBLE!','TRIPLE!',''][n],cw=combo>=1?`COMBO x${combo+1}`:'';
- if(n>=4)comisIn(cw);else if(n>=3)mangaIn(words,cw,tripImg());else if(combo>=2&&planOK())planIn(cw);else if(big)cutIn('surprise',words,cw,'#ffd23f');else if(cw)flash(cw,1000);
+ if(n>=4)comisIn(cw);else if(n>=3)mangaIn(words,cw,tripImg());else if(combo>=2&&planOK())planIn(cw);else if(big)doubleIn(cw);else if(cw)flash(cw,1000);
 }
 function finishClear(){
  const n=clearing.rows.length;clearing.rows.forEach(r=>grid[r].forEach(c=>root.remove(c.o)));
  grid=grid.filter((_,i)=>!clearing.rows.includes(i));while(grid.length<H)grid.unshift(Array(W).fill(null));
  grid.forEach((r,y)=>r.forEach(c=>{if(c)c.o.userData.ty=wy(y)}));
  const old=level;score+=[0,100,300,500,800][n]*level+50*Math.max(0,combo)*level;lines+=n;level=startLv+Math.floor(lines/10);clearing=null;
- if(level>old){setTimeout(()=>{flash('LEVEL '+level,1300);sfx.level();react('surprise','레벨 업!',1600)},n>=2?900:300);orbit={t:0,dur:1700}}
+ if(level>old){setTimeout(()=>{lvIn(level);sfx.level();react('surprise','레벨 업!',1600)},n>=2?900:300);orbit={t:0,dur:1700}}
  calcStack();if(mode==='mis'){countGarb();if(!garb){ui();missionClear();return}}ui();spawn();
 }
 let combo=-1,stackH=0,orbit={t:0,dur:0},overT=0,danger=0,panX=0;
@@ -730,7 +744,7 @@ function toMain0(){clearBoard();bbShow(false);cur=null;hold=null;queue=[];bag=[]
  state='ready';ghosts.forEach(g=>g.visible=false);previews();ui();$('set').hidden=true;showMain()}
 function clearBoard(){debris.forEach(o=>o.parent&&o.parent.remove(o));bbClear();debris.length=0;clearTimeout(overTimer);if(grid)grid.forEach(r=>r.forEach(c=>c&&root.remove(c.o)));curObjs.forEach(o=>root.remove(o));curObjs=[];
  grid=Array.from({length:H},()=>Array(W).fill(null))}
-function start(){$('menu').hidden=true;audio.init();clearBoard();bag=[];queue=[];hold=null;score=0;lines=0;level=startLv;clearing=null;won=false;garb=0;bestAtStart=Math.max(prof.best||0,best||0);if(mode==='mis')makeGarbage();state='play';playMs=0;combo=-1;stackH=0;overT=0;danger=0;orbit.dur=0;camFx.dur=0;overlay('');bbShow(mode==='blast');ui();if(mode==='blast')bbStart();else spawn();audio.restart();react('happy','가자!',1300)}
+function start(){$('menu').hidden=true;audio.init();clearBoard();bag=[];queue=[];hold=null;score=0;lines=0;level=startLv;clearing=null;won=false;garb=0;bestAtStart=Math.max(prof.best||0,best||0);if(mode==='mis')makeGarbage();state='play';playMs=0;combo=-1;stackH=0;overT=0;danger=0;orbit.dur=0;camFx.dur=0;overlay('');bbShow(mode==='blast');ui();if(mode==='blast')bbStart();else spawn();audio.restart();react('happy','가자!',1300);setTimeout(()=>{if(state==='play'&&playMs<2000)bandIn('evil','GO!','',1200,true)},150)}
 // 꽉 차면 폭발: 모든 블록이 사방으로 튀어 나감
 const debris=[];let overTimer=0;
 function end(){state='over';ghosts.forEach(g=>g.visible=false);ui();
@@ -848,11 +862,15 @@ const sfx={
 
 // 계획대로!! : 콤보가 x3 이상 이어질 때 (4초에 한 번까지)
 let planAt=-1e9;const planOK=()=>performance.now()-planAt>4000;
-function planIn(sub){planAt=performance.now();const p=$('plan');
- $('plI').src=lang==='ko'?'tetori/plan.webp':'tetori/plan_clean.webp';$('plT').textContent=lang==='ko'?'':lang==='ja'?'(けいかくどおり!!)':'(Just as planned!!)';
- $('plS').textContent=sub||'';p.classList.remove('run');void p.offsetWidth;p.classList.add('run');jolt(8,400);
- if(audio.ac){const t=audio.ac.currentTime;[55,58,62,67].forEach((n,i)=>audio.tone(t+i*.09,mf(n),.2,{wave:audio.pulse,vol:.1}));audio.tone(t+.36,mf(43),.4,{vol:.12})}
- clearTimeout(planIn.t);planIn.t=setTimeout(()=>p.classList.remove('run'),1350)}
+function bandIn(src,word,sub,ms=1300,big=false){const p=$('plan');$('plI').src='tetori/'+src+'.webp';$('plT').textContent=word||'';$('plT').classList.toggle('big',big);
+ $('plS').textContent=sub||'';p.style.setProperty('--pd',ms+'ms');p.classList.remove('run');void p.offsetWidth;p.classList.add('run');jolt(8,400);
+ clearTimeout(bandIn.t);bandIn.t=setTimeout(()=>p.classList.remove('run'),ms+50)}
+function planIn(sub){planAt=performance.now();
+ bandIn(lang==='ko'?'plan':'plan_clean',lang==='ko'?'':lang==='ja'?'(けいかくどおり!!)':'(Just as planned!!)',sub,1300);
+ if(audio.ac){const t=audio.ac.currentTime;[55,58,62,67].forEach((n,i)=>audio.tone(t+i*.09,mf(n),.2,{wave:audio.pulse,vol:.1}));audio.tone(t+.36,mf(43),.4,{vol:.12})}}
+// 2줄: 볼 감싸고 방긋 / 시작: 음흉하게 / 레벨 업: 뿌듯한 얼굴 스티커
+function doubleIn(sub){bandIn('cute','DOUBLE!',sub,1100,true);if(audio.ac){const t=audio.ac.currentTime;[76,79,84].forEach((n,i)=>audio.tone(t+i*.06,mf(n),.14,{wave:audio.pulse,vol:.1}))}}
+function lvIn(lv){const e=$('lvs');$('lvsT').textContent='LEVEL '+lv;e.classList.remove('run');void e.offsetWidth;e.classList.add('run');clearTimeout(lvIn.t);lvIn.t=setTimeout(()=>e.classList.remove('run'),1650)}
 // 3줄 컷: 노란 빛 웃는 얼굴과 흙더미 비명을 번갈아
 let tripN=0;const tripImg=()=>(tripN++%2?'rubble':'manga');
 function comisIn(sub){const x=$('ccx');$('ccS').textContent=sub||'';x.classList.remove('run');void x.offsetWidth;x.classList.add('run');
@@ -862,7 +880,7 @@ function comisIn(sub){const x=$('ccx');$('ccS').textContent=sub||'';x.classList.
   [72,76,79,84].forEach(n=>audio.tone(t+.42,mf(n),.3,{wave:audio.pulse,vol:.07}));audio.tone(t+.42,mf(48),.3,{vol:.12})}
  clearTimeout(comisIn.t);comisIn.t=setTimeout(()=>x.classList.remove('run'),1650)}
 /* ===== 테토리 만화 컷 · 마참내! ===== */
-function mangaIn(word,sub,img='manga',col='#ff5d73'){const m=$('manga');m.classList.toggle('plain',img==='cry');m.querySelector('img').src='tetori/'+img+'.webp';$('mgX').textContent=img==='rubble'?'CRASH!':'POW!';$('mgW').style.color=col;$('mgW').textContent=word;$('mgS').textContent=sub||'';m.classList.remove('run');void m.offsetWidth;m.classList.add('run');
+function mangaIn(word,sub,img='manga',col='#ff5d73'){const m=$('manga');m.classList.toggle('plain',img==='cry');m.classList.toggle('sq',img==='manga');m.querySelector('img').src='tetori/'+img+'.webp';$('mgX').textContent=img==='rubble'?'CRASH!':'POW!';$('mgW').style.color=col;$('mgW').textContent=word;$('mgS').textContent=sub||'';m.classList.remove('run');void m.offsetWidth;m.classList.add('run');
  jolt(16,700);if(audio.ac){const t=audio.ac.currentTime;audio.noise(t,.25,.35,600);audio.tone(t,880,.12,{wave:audio.pulse,vol:.12,slide:220})}
  clearTimeout(mangaIn.t);mangaIn.t=setTimeout(()=>m.classList.remove('run'),1550)}
 function finallyIn(word){const f=$('fin');$('finW').textContent=word;f.classList.remove('run');void f.offsetWidth;f.classList.add('run');jolt(10,500);
@@ -1132,7 +1150,7 @@ function bbDrop(){if(!BB||!BB.drag)return;const{i,p}=BB.drag;BB.drag=null;bbGhos
   BB.combo++;lines+=n;const gain=n*n*40+gone.size*2+(BB.combo>1?(BB.combo-1)*30*n:0);score+=gain;
   sfx.clear(Math.min(4,n),BB.combo-1);const cw=BB.combo>1?`COMBO x${BB.combo}`:'';
   camFx={t:0,dur:n>=2?1400:700,Z:n>=2?.12+.03*n:.06,fy:2};shake=Math.max(shake,.4+.2*n);shakeAmp=.35+.12*n;shakeX=1;jolt(6+4*n,500+120*n);
-  if(n>=4)comisIn(cw);else if(n>=3)mangaIn('BLAST!',cw,tripImg());else if(BB.combo>=3&&planOK())planIn(cw);else if(n===2)cutIn('surprise','DOUBLE!',cw,'#ffd23f');else{react('happy','나이스!',1200);if(cw)flash(cw,900)}}
+  if(n>=4)comisIn(cw);else if(n>=3)mangaIn('BLAST!',cw,tripImg());else if(BB.combo>=3&&planOK())planIn(cw);else if(n===2)doubleIn(cw);else{react('happy','나이스!',1200);if(cw)flash(cw,900)}}
  else{BB.combo=0}
  ui();if(BB.tray.every(t=>!t))setTimeout(()=>{if(BB&&state==='play'){bbFill();bbCheckOver()}},250);else bbCheckOver()}
 cv.addEventListener('pointerup',bbDrop);cv.addEventListener('pointercancel',bbDrop);
@@ -1233,7 +1251,7 @@ function runIntro(){
   if(phase==='boom'||phase==='leaving')return;
   sfx.rot();phase='leaving';wipe(()=>{alive=false;ro3.disconnect();setGlow(0);box.hidden=true;R2.dispose();try{R2.forceContextLoss()}catch(e){}})});
 }
-['manga','ccx','plan','fin','cut','boom','msg'].forEach(id=>document.querySelector('.app').appendChild($(id)));i18nScan(document.body);i18nApply();document.querySelector('.app').appendChild($('over'));document.querySelector('.app').appendChild($('set'));clearBoard();ui();layout();applyKeys();showMain();runIntro();pedestal();requestAnimationFrame(loop);
+['manga','ccx','plan','lvs','fin','cut','boom','msg'].forEach(id=>document.querySelector('.app').appendChild($(id)));i18nScan(document.body);i18nApply();document.querySelector('.app').appendChild($('over'));document.querySelector('.app').appendChild($('set'));clearBoard();ui();layout();applyKeys();showMain();runIntro();pedestal();requestAnimationFrame(loop);
 }
 }
 </script>
