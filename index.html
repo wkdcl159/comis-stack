@@ -367,7 +367,7 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
  </div>
  <div class="stage" id="stage">
   <canvas id="cv"></canvas>
-  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="manga" id="manga"><div class="mpan"><img src="tetori/manga.webp" alt=""><b id="mgW"></b><small id="mgS"></small></div></div><div class="ccx" id="ccx"><div class="ccr"></div><div class="ccp"><img src="tetori/manga.webp" alt=""></div><div class="ccw" id="ccw1"></div><div class="ccw l2" id="ccw2"></div><small id="ccS"></small></div><div class="fin" id="fin"><div class="fsh"></div><img src="tetori/finally.webp" alt="마참내!"><b id="finW">NEW RECORD</b></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
+  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="manga" id="manga"><div class="mpan"><img src="tetori/manga.webp" alt=""><b id="mgW"></b><small id="mgS"></small></div></div><div class="ccx" id="ccx"><div class="ccr"></div><div class="ccp"><img src="tetori/finally.webp" alt="마참내!"></div><div class="ccw" id="ccw1"></div><div class="ccw l2" id="ccw2"></div><small id="ccS"></small></div><div class="fin" id="fin"><div class="fsh"></div><img src="tetori/finally.webp" alt="마참내!"><b id="finW">NEW RECORD</b></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
   <div class="over" id="over">
    <h2 id="oTitle">READY?</h2>
    <p id="oText">가로 한 줄을 다 메우면 사라져요</p>
@@ -596,7 +596,7 @@ function lock(isHard){
  else if(combo>=1){shake=.5+.1*Math.min(combo,5);shakeAmp=.5;shakeX=1;jolt(6+2*Math.min(combo,5),400)}
  if(big)react('surprise',n===4?'대박!':'우와!!',2200);else if(combo>=1)react('surprise','최고야!',1600);else react('happy','나이스!',1200);
  const words=['','','DOUBLE!','TRIPLE!',''][n],cw=combo>=1?`COMBO x${combo+1}`:'';
- if(n>=4)comisIn(cw);else if(n>=3)mangaIn(words,cw);else if(big)cutIn('surprise',words,cw,'#ffd23f');else if(cw)flash(cw,1000);
+ if(n>=4)comisIn(cw);else if(n>=3)mangaIn(words,cw,tripImg());else if(big)cutIn('surprise',words,cw,'#ffd23f');else if(cw)flash(cw,1000);
 }
 function finishClear(){
  const n=clearing.rows.length;clearing.rows.forEach(r=>grid[r].forEach(c=>root.remove(c.o)));
@@ -804,6 +804,8 @@ const sfx={
  fill($('ccw1'),'COMIS');fill($('ccw2'),'COMBO!');
  const x=$('ccx');for(let k=0;k<16;k++){const e=document.createElement('i'),a=k/16*Math.PI*2+Math.random()*.3,d=38+Math.random()*30;
   e.style.cssText=`--c:${C[k%4]};--x:${Math.cos(a)*d}vmin;--y:${Math.sin(a)*d}vmin;--r:${(Math.random()*2-1)*360|0}deg`;x.appendChild(e)}})();
+// 3줄 컷: 노란 빛 웃는 얼굴과 흙더미 비명을 번갈아
+let tripN=0;const tripImg=()=>(tripN++%2?'rubble':'manga');
 function comisIn(sub){const x=$('ccx');$('ccS').textContent=sub||'';x.classList.remove('run');void x.offsetWidth;x.classList.add('run');
  jolt(24,1000);
  if(audio.ac){const t=audio.ac.currentTime;audio.noise(t,.35,.4,900);
@@ -1081,7 +1083,7 @@ function bbDrop(){if(!BB||!BB.drag)return;const{i,p}=BB.drag;BB.drag=null;bbGhos
   BB.combo++;lines+=n;const gain=n*n*40+gone.size*2+(BB.combo>1?(BB.combo-1)*30*n:0);score+=gain;
   sfx.clear(Math.min(4,n),BB.combo-1);const cw=BB.combo>1?`COMBO x${BB.combo}`:'';
   camFx={t:0,dur:n>=2?1400:700,Z:n>=2?.12+.03*n:.06,fy:2};shake=Math.max(shake,.4+.2*n);shakeAmp=.35+.12*n;shakeX=1;jolt(6+4*n,500+120*n);
-  if(n>=4)comisIn(cw);else if(n>=3)mangaIn('BLAST!',cw);else if(n===2)cutIn('surprise','DOUBLE!',cw,'#ffd23f');else{react('happy','나이스!',1200);if(cw)flash(cw,900)}}
+  if(n>=4)comisIn(cw);else if(n>=3)mangaIn('BLAST!',cw,tripImg());else if(n===2)cutIn('surprise','DOUBLE!',cw,'#ffd23f');else{react('happy','나이스!',1200);if(cw)flash(cw,900)}}
  else{BB.combo=0}
  ui();if(BB.tray.every(t=>!t))setTimeout(()=>{if(BB&&state==='play'){bbFill();bbCheckOver()}},250);else bbCheckOver()}
 cv.addEventListener('pointerup',bbDrop);cv.addEventListener('pointercancel',bbDrop);
