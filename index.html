@@ -378,9 +378,9 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 .cnt{position:absolute;inset:0;z-index:4;pointer-events:none;display:flex;align-items:center;justify-content:center;
  font:700 clamp(90px,30vw,170px)/1 DotKR,monospace;color:#fff;opacity:0;
  text-shadow:6px 0 #1b1422,-6px 0 #1b1422,0 6px #1b1422,0 -6px #1b1422,9px 10px #1b1422}
-.cnt.go{font-size:clamp(70px,22vw,130px)}
+.cnt.cgo{font-size:clamp(70px,22vw,130px)}
 .cnt.run{animation:cntp .68s cubic-bezier(.2,1.5,.4,1) forwards}
-.cnt.go.run{animation:cntp .9s cubic-bezier(.2,1.5,.4,1) forwards}
+.cnt.cgo.run{animation:cntp .9s cubic-bezier(.2,1.5,.4,1) forwards}
 @keyframes cntp{0%{opacity:1;transform:scale(2.2)}25%{opacity:1;transform:scale(1)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.7)}}
 /* PC(넓은 화면)에서는 짤을 작게 */
 @media (min-width:760px) and (min-aspect-ratio:1/1){
@@ -774,7 +774,7 @@ function start(){$('menu').hidden=true;audio.init();clearBoard();bag=[];queue=[]
 // 시작 카운트다운 3 · 2 · 1 · GO!
 let cntTok=0;
 function countdown(){const tok=++cntTok,el=$('cnt');let n=3;
- const show=(t,go)=>{el.textContent=t;el.classList.toggle('go',!!go);el.classList.remove('run');void el.offsetWidth;el.classList.add('run');
+ const show=(t,go)=>{el.textContent=t;el.classList.toggle('cgo',!!go);el.classList.remove('run');void el.offsetWidth;el.classList.add('run');
   if(audio.ac){const tt=audio.ac.currentTime;audio.tone(tt,mf(go?84:72),go?.35:.14,{wave:audio.pulse,vol:.12})}};
  show(n);const step=()=>{if(tok!==cntTok||state!=='count')return;n--;
   if(n>0){show(n);setTimeout(step,700)}else{show('GO!',1);state='play';react('happy','가자!',1300)}};
