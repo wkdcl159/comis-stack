@@ -428,7 +428,7 @@ function i18nApply(){i18nNodes.forEach(n=>{n.nodeValue=n.__pad[0]+tr(n.__ko)+(n.
 const $=id=>document.getElementById(id);
 if(!window.THREE){$('intro').hidden=true;$('oText').textContent=tr('3D 엔진을 불러오지 못했어요. 다시 열어 주세요.')}
 else{
-const T=THREE,W=10,H=20,INK=0x1b1422;
+const T=THREE,W=10,H=22,HD=(H-20)/2,INK=0x1b1422;
 const P={
  I:{c:0x36c5f0,m:[[0,1],[1,1],[2,1],[3,1]],n:4},
  O:{c:0xffd23f,m:[[1,0],[2,0],[1,1],[2,1]],n:4},
@@ -470,12 +470,12 @@ function makeCell(t,dec){
  if(dec){const dc=new T.Mesh(decalGeo,decalMats[t]);dc.position.z=.346;g.add(dc)}
  g.userData={t,tx:0,ty:0};return g;
 }
-const wx=x=>x-4.5,wy=y=>9.5-y;
+const wx=x=>x-4.5,wy=y=>H/2-.5-y;
 const root=new T.Group();scene.add(root);
 
 // 보드 뒤판 + 격자 + 테두리 벽
-const back=new T.Mesh(new T.PlaneGeometry(10,20),new T.MeshBasicMaterial({color:0x241b2c}));back.position.z=-.55;root.add(back);
-{const pts=[];for(let i=1;i<W;i++)pts.push(i-5,-10,-.54,i-5,10,-.54);for(let j=1;j<H;j++)pts.push(-5,j-10,-.54,5,j-10,-.54);
+const back=new T.Mesh(new T.PlaneGeometry(10,H),new T.MeshBasicMaterial({color:0x241b2c}));back.position.z=-.55;root.add(back);
+{const pts=[];for(let i=1;i<W;i++)pts.push(i-5,-H/2,-.54,i-5,H/2,-.54);for(let j=1;j<H;j++)pts.push(-5,j-H/2,-.54,5,j-H/2,-.54);
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pts,3));
  {const gl=new T.LineSegments(g,new T.LineBasicMaterial({color:0x3d3150,transparent:true,opacity:.8}));gl.renderOrder=-1;root.add(gl)}}
 for(let y=0;y<=H;y++)for(const x of[-1,W]){const c=makeCell('W');c.position.set(wx(x),wy(y),0);root.add(c)}
@@ -526,9 +526,9 @@ function layout(){
  const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
  R.setSize(w,h,false);cam.aspect=w/h;
  portrait=w/h<1.1;
- const sc=portrait?.55:.85,lw=portrait?2.6:3.6,fw=Math.max(4*sc+.9,lw+.5),sx=6.25+fw/2,ly=portrait?9.5:9.3,top=ly+.75;
+ const sc=portrait?.55:.85,lw=portrait?2.6:3.6,fw=Math.max(4*sc+.9,lw+.5),sx=6.25+fw/2,ly=(portrait?9.5:9.3)+HD,top=ly+.75;
  // 다음 블록: 오른쪽 기둥 위
- const nsY=portrait?[7.4,5.0,3.0]:[7.4,3.6,.5];
+ const nsY=(portrait?[7.4,5.0,3.0]:[7.4,3.6,.5]).map(v=>v+HD);
  nsY.forEach((y,i)=>{nextRoots[i].position.set(sx,y,0);nextRoots[i].scale.setScalar(i?sc*.78:sc);nextRoots[i].visible=true});
  lNext.position.set(sx,ly,0);lNext.scale.set(lw,lw/4,1);
  const nb=nsY[2]-sc*.78-.75;setFrame(1,sx,fw,top,nb);
@@ -539,7 +539,7 @@ function layout(){
  holdRoot.position.set(hx,hy,0);holdRoot.scale.setScalar(sc);lHold.position.set(hx,hly,0);lHold.scale.set(lw,lw/4,1);
  setFrame(0,hx,fw,htop,hb);
  if(frames[2]){scene.remove(frames[2]);frames[2]=null}tetW=null;
- const left=portrait?-6.15:-sx-fw/2-.1,right=sx+fw/2+.1;let box=[left,right,-11.05,Math.max(10.15,top+.1)];
+ const left=portrait?-6.15:-sx-fw/2-.1,right=sx+fw/2+.1;let box=[left,right,-H/2-1.05,Math.max(H/2+.15,top+.1)];
  if(bbOn)box=[-5.3,5.3,-7.3,6.95];
  const cx=(box[0]+box[1])/2,cy=(box[2]+box[3])/2,hw=(box[1]-box[0])/2,hh=(box[3]-box[2])/2,tf=Math.tan(cam.fov*Math.PI/360);
  let d=Math.max(hh/tf,hw/(tf*cam.aspect))+.45;
@@ -849,7 +849,7 @@ const tetMat=new T.MeshBasicMaterial({transparent:true,opacity:.5,depthWrite:fal
 const tetMesh=new T.Mesh(new T.PlaneGeometry(1,1),tetMat);tetMesh.position.set(0,1.5,-.548);tetMesh.renderOrder=-2;tetMesh.visible=false;root.add(tetMesh);
 const bubC=document.createElement('canvas');bubC.width=256;bubC.height=64;const bubTex=new T.CanvasTexture(bubC);bubTex.magFilter=T.NearestFilter;
 const bubMesh=new T.Mesh(new T.PlaneGeometry(4,1),new T.MeshBasicMaterial({map:bubTex,transparent:true,opacity:.92,depthWrite:false}));
-bubMesh.position.set(-2.2,8.3,-.546);bubMesh.renderOrder=-1;root.add(bubMesh);
+bubMesh.position.set(-2.2,8.3+HD,-.546);bubMesh.renderOrder=-1;root.add(bubMesh);
 MOODS.forEach(m=>{tetTex[m]=new T.TextureLoader().load('tetori/'+m+'.webp',t=>{if(m===mood)fitTet()})});
 let mood='',said=null,ev={m:'',txt:'',until:0},tetPop=0;
 function react(m,txt,ms=1600){ev={m,txt,until:performance.now()+ms}}
@@ -1033,13 +1033,13 @@ $('mRank').onclick=()=>{audio.init();sfx.rot();$('mRankP').hidden=false;loadRank
 if(canG)$('mRank').hidden=false;
 {const pl=document.querySelector('.rtop .pill');pl.setAttribute('role','button');pl.setAttribute('aria-label','랭킹 보기');pl.onclick=()=>canG?$('mRank').onclick():(audio.init(),sfx.move(),showRec())}
 /* ===== 블록 이미지: 사용자가 고른 사진을 모든 블록 앞면에 ===== */
-// 사진을 지금 모드의 판 크기에 맞춤: 스탠다드 10×20(가운데 0,0) / 블라스트 8×8(가운데 0,2)
-function fitDecal(){if(!decalImg)return;const bw=bbOn?8:10,bh=bbOn?8:20,sc=Math.max(bw/decalImg.width,bh/decalImg.height);
+// 사진을 지금 모드의 판 크기에 맞춤: 스탠다드 10×22(가운데 0,0) / 블라스트 8×8(가운데 0,2)
+function fitDecal(){if(!decalImg)return;const bw=bbOn?8:10,bh=bbOn?8:H,sc=Math.max(bw/decalImg.width,bh/decalImg.height);
  decalK.value.set(1/(decalImg.width*sc),1/(decalImg.height*sc));decalO.value.set(0,bbOn?2:0)}
 function setBlockImage(url){$('imgPv').style.backgroundImage=url?`url("${url}")`:'';
  if(!url){decalImg=null;for(const k in P){decalMats[k].map=null;decalMats[k].visible=false;decalMats[k].needsUpdate=true}return}
  const img=new Image();img.onload=()=>{const tx=new T.Texture(img);tx.needsUpdate=true;tx.wrapS=tx.wrapT=T.ClampToEdgeWrapping;
-  // 보드(가로 10 × 세로 20)를 사진이 꽉 덮도록(cover) 맞춤
+  // 보드(가로 10 × 세로 22)를 사진이 꽉 덮도록(cover) 맞춤
   decalImg=img;fitDecal();
   for(const k in P){const m=decalMats[k];m.map=tx;m.color.setHex(P[k].c).lerp(new T.Color(0xffffff),.82);m.visible=true;m.needsUpdate=true}};img.src=url}
 $('imgPick').onclick=()=>{audio.init();sfx.move();$('imgIn').click()};
