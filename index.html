@@ -242,8 +242,8 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 .manga.run,.fin.run{visibility:visible}
 .manga.run{background:rgba(255,255,255,.0);animation:mbg 1.5s linear forwards}
 @keyframes mbg{0%{background:rgba(255,255,255,0)}8%{background:rgba(255,255,255,.85)}12%,80%{background:rgba(14,9,20,.55)}100%{background:rgba(14,9,20,0)}}
-.mpan{position:relative;width:min(64%,320px);aspect-ratio:1/1;transform:rotate(-4deg) scale(0)}
-.mpan img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+.mpan{position:relative;width:min(72%,350px);aspect-ratio:1/1;filter:drop-shadow(4px 0 #fff) drop-shadow(-4px 0 #fff) drop-shadow(0 4px #fff) drop-shadow(0 -4px #fff) drop-shadow(5px 6px #1b1422);transform:rotate(-4deg) scale(0)}
+.mpan img{width:100%;height:100%;object-fit:cover;display:block;clip-path:polygon(50% 0%,58% 14%,72% 4%,73% 20%,90% 14%,84% 30%,100% 32%,88% 45%,100% 56%,86% 63%,96% 78%,79% 77%,80% 94%,65% 86%,58% 100%,48% 88%,36% 99%,32% 84%,16% 92%,18% 76%,2% 74%,12% 60%,0% 48%,13% 39%,4% 24%,20% 22%,18% 6%,34% 13%,40% 0%)}
 .mpan b{position:absolute;right:-6px;bottom:-24px;font:700 clamp(34px,11vw,60px)/1 DotKR,monospace;color:#ff5d73;transform:rotate(-8deg);
  text-shadow:4px 0 #1b1422,-4px 0 #1b1422,0 4px #1b1422,0 -4px #1b1422,6px 6px #1b1422}
 .mpan small{position:absolute;left:10px;top:-18px;font:700 22px DotKR,monospace;color:#fff;text-shadow:3px 0 #1b1422,-3px 0 #1b1422,0 3px #1b1422,0 -3px #1b1422}
@@ -303,8 +303,8 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
  background:repeating-conic-gradient(#b98cff 0 10deg,#5b2a8c 10deg 20deg,#ff8fb8 20deg 30deg,#5b2a8c 30deg 40deg,#8fd3ff 40deg 50deg,#5b2a8c 50deg 60deg,#ffd23f 60deg 70deg,#5b2a8c 70deg 80deg)}
 .ccx.run .ccr{animation:ccspin 1.6s linear forwards}
 @keyframes ccspin{0%{opacity:0;transform:rotate(0)}12%{opacity:.25}80%{opacity:.25}100%{opacity:0;transform:rotate(15deg)}}
-.ccp{position:relative;width:min(70%,340px);aspect-ratio:3/2;transform:scale(0)}
-.ccp img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+.ccp{position:relative;width:min(74%,360px);aspect-ratio:3/2;filter:drop-shadow(4px 0 #fff) drop-shadow(-4px 0 #fff) drop-shadow(0 4px #fff) drop-shadow(0 -4px #fff) drop-shadow(5px 6px #1b1422);transform:scale(0)}
+.ccp img{width:100%;height:100%;object-fit:cover;display:block;clip-path:polygon(7% 0,100% 4%,93% 100%,0 95%)}
 .ccx.run .ccp{animation:ccpop 1.6s linear forwards}
 @keyframes ccpop{0%{transform:scale(0) rotate(30deg);opacity:1}8%{transform:scale(1.15) rotate(2deg)}12%{transform:scale(.96) rotate(6deg)}18%,80%{transform:scale(1) rotate(5deg);opacity:1}100%{transform:scale(.2) rotate(-40deg);opacity:0}}
 .ccw{position:relative;display:flex;gap:2px;font:700 clamp(40px,13vw,72px)/1 DotKR,monospace;margin-top:14px}
@@ -323,13 +323,42 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
 .plan{position:absolute;inset:0;z-index:4;pointer-events:none;visibility:hidden;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .plan.run{visibility:visible;animation:plbg 1.3s linear forwards}
 @keyframes plbg{0%{background:rgba(10,6,18,0)}10%,82%{background:rgba(10,6,18,.6)}100%{background:rgba(10,6,18,0)}}
-.pband{position:relative;width:90%;transform:translateX(110%) rotate(-5deg)}
-.pband img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+.pband{position:relative;width:100%;filter:drop-shadow(4px 0 #fff) drop-shadow(-4px 0 #fff) drop-shadow(0 4px #fff) drop-shadow(0 -4px #fff) drop-shadow(5px 6px #1b1422);transform:translateX(110%) rotate(-5deg)}
+.pband img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 30%;clip-path:polygon(0 14%,100% 0,100% 86%,0 100%)}
 .plan.run .pband{animation:plin 1.3s cubic-bezier(.2,.9,.3,1) forwards}
 @keyframes plin{0%{transform:translateX(110%) rotate(-5deg)}14%{transform:translateX(-2%) rotate(-5deg)}20%,82%{transform:translateX(0) rotate(-5deg)}100%{transform:translateX(-115%) rotate(-5deg)}}
 .pband b{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:700 clamp(16px,4.6vw,26px)/1 DotKR,monospace;color:#fff;text-shadow:3px 0 #1b1422,-3px 0 #1b1422,0 3px #1b1422,0 -3px #1b1422,4px 5px #1b1422}
 .pband small{position:absolute;left:8px;top:6px;font:700 16px DotKR,monospace;color:#ffd23f;text-shadow:3px 0 #1b1422,-3px 0 #1b1422,0 3px #1b1422,0 -3px #1b1422}
 @media(prefers-reduced-motion:reduce){.plan.run .pband{animation-duration:.01s;animation-fill-mode:both;transform:rotate(-5deg)}}
+
+/* ===== 만화 효과: 집중선 + 망점 + 효과음 ===== */
+.manga::before,.plan::before,.ccx::before{content:'';position:absolute;inset:-20%;pointer-events:none;opacity:0}
+.manga::before,.ccx::before{background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.55) 0 1.2deg,transparent 1.2deg 7deg);
+ -webkit-mask:radial-gradient(circle at 50% 46%,transparent 22%,#000 48%);mask:radial-gradient(circle at 50% 46%,transparent 22%,#000 48%)}
+.plan::before{background:repeating-linear-gradient(-5deg,transparent 0 9px,rgba(255,255,255,.35) 9px 11px,transparent 11px 23px,rgba(255,255,255,.18) 23px 24px)}
+.manga.run::before,.ccx.run::before{animation:speed .12s steps(2) infinite,fxin 1.5s linear forwards}
+.plan.run::before{animation:pslide .25s linear infinite,fxin 1.3s linear forwards}
+@keyframes speed{0%{transform:rotate(0) scale(1)}100%{transform:rotate(2deg) scale(1.04)}}
+@keyframes pslide{0%{background-position:0 0}100%{background-position:-120px 10px}}
+@keyframes fxin{0%{opacity:0}8%,80%{opacity:1}100%{opacity:0}}
+.manga::after,.plan::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:radial-gradient(circle,rgba(255,210,63,.35) 1.6px,transparent 2.2px) 0 0/10px 10px;
+ -webkit-mask:radial-gradient(circle at 50% 50%,transparent 30%,#000 75%);mask:radial-gradient(circle at 50% 50%,transparent 30%,#000 75%)}
+.manga.run::after,.plan.run::after{animation:fxin 1.4s linear forwards}
+.sfx{position:absolute;z-index:2;font:700 clamp(26px,8vw,42px)/1 DotKR,monospace;font-style:normal;color:#ffd23f;opacity:0;
+ text-shadow:3px 0 #1b1422,-3px 0 #1b1422,0 3px #1b1422,0 -3px #1b1422,5px 5px #1b1422;transform:rotate(-14deg) scale(0)}
+.mpan .sfx{right:-6%;top:4%}
+.ccp .sfx{right:-8%;top:-12%;color:#ff8fb8;transform:rotate(12deg) scale(0)}
+.manga.run .sfx{animation:sfxp 1.5s cubic-bezier(.2,1.8,.4,1) .12s both}
+.ccx.run .sfx{animation:sfxp2 1.6s cubic-bezier(.2,1.8,.4,1) .1s both}
+@keyframes sfxp{0%{opacity:1;transform:rotate(-14deg) scale(0)}14%,82%{opacity:1;transform:rotate(-14deg) scale(1)}100%{opacity:0;transform:rotate(-14deg) scale(1.3)}}
+@keyframes sfxp2{0%{opacity:1;transform:rotate(12deg) scale(0)}14%,82%{opacity:1;transform:rotate(12deg) scale(1)}100%{opacity:0;transform:rotate(12deg) scale(1.3)}}
+
+/* 게임 오버: 효과 없이 우는 테토리만 */
+.manga.plain::before,.manga.plain::after,.manga.plain .sfx{display:none}
+.manga.plain .mpan{filter:drop-shadow(5px 6px 0 rgba(27,20,34,.6))}
+.manga.plain .mpan img{clip-path:none;object-fit:contain}
+.manga.plain .mpan b{right:0;left:0;text-align:center;bottom:-10px;transform:none}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
@@ -379,7 +408,7 @@ button:focus-visible{outline:3px dashed #fff;outline-offset:5px}
  </div>
  <div class="stage" id="stage">
   <canvas id="cv"></canvas>
-  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="manga" id="manga"><div class="mpan"><img src="tetori/manga.webp" alt=""><b id="mgW"></b><small id="mgS"></small></div></div><div class="ccx" id="ccx"><div class="ccr"></div><div class="ccp"><img src="tetori/imatak.webp" alt=""></div><div class="ccw" id="ccw1"></div><div class="ccw l2" id="ccw2"></div><small id="ccS"></small></div><div class="plan" id="plan"><div class="pband"><img id="plI" src="tetori/plan.webp" alt="계획대로!!"><b id="plT"></b><small id="plS"></small></div></div><div class="fin" id="fin"><div class="fsh"></div><img src="tetori/finally.webp" alt="마참내!"><b id="finW">NEW RECORD</b></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
+  <div class="msg" id="msg"></div><div class="boom" id="boom"></div><div class="manga" id="manga"><div class="mpan"><img src="tetori/manga.webp" alt=""><em class="sfx" id="mgX">POW!</em><b id="mgW"></b><small id="mgS"></small></div></div><div class="ccx" id="ccx"><div class="ccr"></div><div class="ccp"><img src="tetori/imatak.webp" alt=""><em class="sfx">SLAP!</em></div><div class="ccw" id="ccw1"></div><div class="ccw l2" id="ccw2"></div><small id="ccS"></small></div><div class="plan" id="plan"><div class="pband"><img id="plI" src="tetori/plan.webp" alt="계획대로!!"><b id="plT"></b><small id="plS"></small></div></div><div class="fin" id="fin"><div class="fsh"></div><img src="tetori/finally.webp" alt="마참내!"><b id="finW">NEW RECORD</b></div><div class="cut" id="cut"><div class="cdim"></div><div class="cband" id="cBand"></div><img class="cimg" id="cImg" alt="" src="tetori/surprise.webp"><div class="ctxt"><b id="cWord"></b><small id="cSub"></small></div></div>
   <div class="over" id="over">
    <h2 id="oTitle">READY?</h2>
    <p id="oText">가로 한 줄을 다 메우면 사라져요</p>
@@ -714,7 +743,7 @@ function end(){state='over';ghosts.forEach(g=>g.visible=false);ui();
  // 화면: 하얀 섬광 + 크게 흔들림 + 순간 확대
  const b=$('boom');b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
  shake=2.2;shakeAmp=1.3;shakeX=1;camFx={t:0,dur:900,Z:.18,fy:0};jolt(18,1100);
- sfx.boom();react('cry','끝났어…',99999);setTimeout(()=>{if(state!=='over')return;if(score>bestAtStart&&score>0)finallyIn('NEW RECORD');else mangaIn('GAME OVER','','rubble','#4f7bff')},350);
+ sfx.boom();react('cry','끝났어…',99999);setTimeout(()=>{if(state!=='over')return;if(score>bestAtStart&&score>0)finallyIn('NEW RECORD');else mangaIn('GAME OVER','','cry','#4f7bff')},350);
  clearTimeout(overTimer);overTimer=setTimeout(()=>{if(state!=='over')return;sfx.over();
   const g=gainXp();
   overlay('GAME OVER',tr('점수 {0} · {1}줄\n경험치 +{2}',score.toLocaleString(),lines,g.xp)+(g.up?tr('\n플레이어 레벨 업! Lv {0}',prof.lv):''),[[tr('다시 시작'),start],[tr('메인으로'),toMain]]);
@@ -833,7 +862,7 @@ function comisIn(sub){const x=$('ccx');$('ccS').textContent=sub||'';x.classList.
   [72,76,79,84].forEach(n=>audio.tone(t+.42,mf(n),.3,{wave:audio.pulse,vol:.07}));audio.tone(t+.42,mf(48),.3,{vol:.12})}
  clearTimeout(comisIn.t);comisIn.t=setTimeout(()=>x.classList.remove('run'),1650)}
 /* ===== 테토리 만화 컷 · 마참내! ===== */
-function mangaIn(word,sub,img='manga',col='#ff5d73'){const m=$('manga');m.querySelector('img').src='tetori/'+img+'.webp';$('mgW').style.color=col;$('mgW').textContent=word;$('mgS').textContent=sub||'';m.classList.remove('run');void m.offsetWidth;m.classList.add('run');
+function mangaIn(word,sub,img='manga',col='#ff5d73'){const m=$('manga');m.classList.toggle('plain',img==='cry');m.querySelector('img').src='tetori/'+img+'.webp';$('mgX').textContent=img==='rubble'?'CRASH!':'POW!';$('mgW').style.color=col;$('mgW').textContent=word;$('mgS').textContent=sub||'';m.classList.remove('run');void m.offsetWidth;m.classList.add('run');
  jolt(16,700);if(audio.ac){const t=audio.ac.currentTime;audio.noise(t,.25,.35,600);audio.tone(t,880,.12,{wave:audio.pulse,vol:.12,slide:220})}
  clearTimeout(mangaIn.t);mangaIn.t=setTimeout(()=>m.classList.remove('run'),1550)}
 function finallyIn(word){const f=$('fin');$('finW').textContent=word;f.classList.remove('run');void f.offsetWidth;f.classList.add('run');jolt(10,500);
