@@ -730,6 +730,9 @@ function missionClear(){state='over';won=true;prof.misBest=prof.misBest?Math.min
 const prof={lv:1,xp:0,best:0,start:1};try{Object.assign(prof,JSON.parse(localStorage.getItem('lpt3-prof')||'{}'))}catch(e){}
 // 랭킹이 생기기 전 기록도 스탠다드 최고 점수로 옮김 (한 번만)
 if(!prof.mig1){prof.stdBest=Math.max(prof.stdBest||0,prof.best||0,best||0);prof.mig1=1;try{localStorage.setItem('lpt3-prof',JSON.stringify(prof))}catch(e){}}
+// 최고 점수(트로피)가 스탠다드 기록보다 높은데 블라스트 기록도 아니면, 스탠다드 기록으로 맞춤
+function fixStd(){const top=Math.max(prof.best||0,best||0);if(top>(prof.stdBest||0)&&top>(prof.bbBest||0)){prof.stdBest=top;try{localStorage.setItem('lpt3-prof',JSON.stringify(prof))}catch(e){}}}
+fixStd();
 const startLv=1;let mode='std',garb=0,won=false,bestAtStart=0;
 const need=lv=>Math.round(100*Math.pow(lv,1.4));
 // 앱을 내리거나 창을 닫아도 지금 점수까지는 최고 기록으로 남김
@@ -1091,8 +1094,8 @@ async function gLogin(){try{const f=await fbInit();if(fbUser){await f.A.signOut(
  catch(e){console.error(e);$('gState').textContent=tr('로그인 실패 · 다시 시도해 주세요')}}
 function mergeCloud(c){if(!c)return;const p=c.prof||{};
  if((p.lv||1)>prof.lv||((p.lv||1)===prof.lv&&(p.xp||0)>prof.xp)){prof.lv=p.lv||1;prof.xp=p.xp||0}
- for(const k of['best','games','lines','missions','stdBest','misScore'])prof[k]=Math.max(prof[k]||0,p[k]||0);if(p.misBest)prof.misBest=prof.misBest?Math.min(prof.misBest,p.misBest):p.misBest;
- if(!prof.name&&p.name)prof.name=p.name;if(!prof.title&&p.title)prof.title=p.title;if(c.cfg)Object.assign(cfg,c.cfg)}
+ for(const k of['best','games','lines','missions','stdBest','misScore','bbBest'])prof[k]=Math.max(prof[k]||0,p[k]||0);if(p.misBest)prof.misBest=prof.misBest?Math.min(prof.misBest,p.misBest):p.misBest;
+ if(!prof.name&&p.name)prof.name=p.name;if(!prof.title&&p.title)prof.title=p.title;if(c.cfg)Object.assign(cfg,c.cfg);fixStd()}
 async function onUser(u){fbUser=u;gUi();if(!u)return;
  try{const f=fb,r=f.F.doc(f.db,'tetori',u.uid),d=await f.F.getDoc(r);if(d.exists())mergeCloud(d.data());
   if(!prof.name&&u.displayName)prof.name=u.displayName.slice(0,10);
