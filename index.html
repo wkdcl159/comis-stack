@@ -732,8 +732,14 @@ const prof={lv:1,xp:0,best:0,start:1};try{Object.assign(prof,JSON.parse(localSto
 if(!prof.mig1){prof.stdBest=Math.max(prof.stdBest||0,prof.best||0,best||0);prof.mig1=1;try{localStorage.setItem('lpt3-prof',JSON.stringify(prof))}catch(e){}}
 const startLv=1;let mode='std',garb=0,won=false,bestAtStart=0;
 const need=lv=>Math.round(100*Math.pow(lv,1.4));
+// 앱을 내리거나 창을 닫아도 지금 점수까지는 최고 기록으로 남김
+function keepBest(){if(runSaved||score<=0||!(state==='play'||state==='pause'||state==='over'))return;
+ if(mode==='std')prof.stdBest=Math.max(prof.stdBest||0,score);else if(mode==='blast')prof.bbBest=Math.max(prof.bbBest||0,score);if(mode!=='mis')prof.best=Math.max(prof.best,score);
+ try{localStorage.setItem('lpt3-prof',JSON.stringify(prof))}catch(e){}if(typeof cloudSave==='function')cloudSave(true)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)keepBest()});addEventListener('pagehide',keepBest);
 function saveProf(){try{localStorage.setItem('lpt3-prof',JSON.stringify(prof))}catch(e){}if(typeof cloudSave==='function')cloudSave()}
-function gainXp(){const xp=Math.max(5,Math.round(score/20+lines*6+playMs/10000));prof.xp+=xp;let up=false;
+let runSaved=true;
+function gainXp(){runSaved=true;const xp=Math.max(5,Math.round(score/20+lines*6+playMs/10000));prof.xp+=xp;let up=false;
  while(prof.xp>=need(prof.lv)){prof.xp-=need(prof.lv);prof.lv++;up=true}
  if(mode==='std')prof.stdBest=Math.max(prof.stdBest||0,score);else if(mode==='mis')prof.misScore=Math.max(prof.misScore||0,score);else prof.bbBest=Math.max(prof.bbBest||0,score);if(mode!=='mis')prof.best=Math.max(prof.best,score);prof.games=(prof.games||0)+1;prof.lines=(prof.lines||0)+lines;if(won)prof.missions=(prof.missions||0)+1;saveProf();return{xp,up}}
 // 점수별 칭호: 최고 점수가 기준을 넘으면 해제, 프로필에서 골라 씀
@@ -768,9 +774,9 @@ function showMain(){overlay('');renderMenu();$('menu').hidden=false}
 function toMain(){wipe(toMain0)}
 function toMain0(){clearBoard();bbShow(false);cur=null;hold=null;queue=[];bag=[];score=0;lines=0;level=startLv;combo=-1;stackH=0;clearing=null;playMs=0;shownSec=-1;tick();
  state='ready';ghosts.forEach(g=>g.visible=false);previews();ui();$('set').hidden=true;showMain()}
-function clearBoard(){debris.forEach(o=>o.parent&&o.parent.remove(o));bbClear();debris.length=0;clearTimeout(overTimer);if(grid)grid.forEach(r=>r.forEach(c=>c&&root.remove(c.o)));curObjs.forEach(o=>root.remove(o));curObjs=[];
+function clearBoard(){if(!runSaved&&score>0)gainXp();runSaved=true;debris.forEach(o=>o.parent&&o.parent.remove(o));bbClear();debris.length=0;clearTimeout(overTimer);if(grid)grid.forEach(r=>r.forEach(c=>c&&root.remove(c.o)));curObjs.forEach(o=>root.remove(o));curObjs=[];
  grid=Array.from({length:H},()=>Array(W).fill(null))}
-function start(){$('menu').hidden=true;audio.init();clearBoard();bag=[];queue=[];hold=null;score=0;lines=0;level=startLv;clearing=null;won=false;garb=0;bestAtStart=Math.max(prof.best||0,best||0);if(mode==='mis')makeGarbage();state='count';playMs=0;combo=-1;stackH=0;overT=0;danger=0;orbit.dur=0;camFx.dur=0;overlay('');bbShow(mode==='blast');ui();if(mode==='blast')bbStart();else spawn();audio.restart();countdown()}
+function start(){$('menu').hidden=true;audio.init();clearBoard();runSaved=false;bag=[];queue=[];hold=null;score=0;lines=0;level=startLv;clearing=null;won=false;garb=0;bestAtStart=Math.max(prof.best||0,best||0);if(mode==='mis')makeGarbage();state='count';playMs=0;combo=-1;stackH=0;overT=0;danger=0;orbit.dur=0;camFx.dur=0;overlay('');bbShow(mode==='blast');ui();if(mode==='blast')bbStart();else spawn();audio.restart();countdown()}
 // 시작 카운트다운 3 · 2 · 1 · GO!
 let cntTok=0;
 function countdown(){const tok=++cntTok,el=$('cnt');let n=3;
